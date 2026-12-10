@@ -1,0 +1,32 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "error": "Something went wrong",
+    "tryAgain": "Try again",
+    "logOut": "Log out",
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "dashboard": "Dashboard",
+    "courses": "Courses",
+    "myCourses": "My Courses",
+    "certificates": "Certificates",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "nav": {
+    "language": "Language",
+    "browse": "Browse"
+  }
+}

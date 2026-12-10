@@ -1,0 +1,277 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { courseApi, learningApi } from '../../../services/apiClient';
+import { LearningSidebar } from '../components/LearningSidebar';
+import { LessonContent } from '../components/LessonContent';
+import type { ApiError } from '../../../types';
+import axios from 'axios';
+
+export function LearningPage() {
+  const { courseSlug, lessonId } = useParams<{ courseSlug: string; lessonId?: string }>();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showOutline, setShowOutline] = useState(false);
+
+  // 1. Get course detail (need course ID to fetch learn content)
+  const { data: detail } = useQuery({
+    queryKey: ['course', courseSlug],
+    queryFn: () => courseApi.getBySlug(courseSlug!),
+    enabled: !!courseSlug,
+  });
+
+  // 2. Get learn content by ID
+  const { data: learn, isLoading, isError } = useQuery({
+    queryKey: ['learn', detail?.id],
+    queryFn: () => learningApi.getLearnContent(detail!.id),
+    enabled: !!detail?.id,
+  });
+
+  // 3. Redirect to suggested lesson when opening /learn/:slug
+  useEffect(() => {
+    if (learn && !lessonId && learn.progress.suggestedLessonId) {
+      navigate(`/learn/${courseSlug}/${learn.progress.suggestedLessonId}`, { replace: true });
+    }
+  }, [learn, lessonId, courseSlug, navigate]);
+
+  // 4. Flatten lessons + find current/prev/next
+  const allLessons = useMemo(() => {
+    if (!learn) return [];
+    return learn.modules.flatMap((m) => m.lessons);
+  }, [learn]);
+
+  const currentLesson = useMemo(() => {
+    if (!lessonId) return null;
+    return allLessons.find((l) => l.id === lessonId) ?? null;
+  }, [allLessons, lessonId]);
+
+  const currentIndex = currentLesson ? allLessons.findIndex((l) => l.id === currentLesson.id) : -1;
+  const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null;
+  const nextLesson =
+    currentIndex >= 0 && currentIndex < allLessons.length - 1
+      ? allLessons[currentIndex + 1]
+      : null;
+
+  // 5. Mark complete / incomplete
+  async function handleToggleComplete() {
+    if (!currentLesson || !learn) return;
+    setError(null);
+    setBusy(true);
+    try {
+      if (currentLesson.isCompleted) {
+        await learningApi.markIncomplete(currentLesson.id);
+      } else {
+        await learningApi.markComplete(currentLesson.id);
+      }
+      await queryClient.invalidateQueries({ queryKey: ['learn', learn.course.id] });
+      await queryClient.invalidateQueries({ queryKey: ['my-courses'] });
+      await queryClient.invalidateQueries({ queryKey: ['course', courseSlug] });
+    } catch (err) {
+      if (axios.isAxiosError<ApiError>(err) && err.response?.data?.error) {
+        setError(err.response.data.error.message);
+      } else {
+        setError('Could not update progress. Please try again.');
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // ---------- Loading / error states ----------
+
+  if (isLoading || !detail) {
+    return (
+      <div className="min-h-screen bg-gray-50 p-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <div className="h-96 bg-gray-100 rounded-2xl animate-pulse" />
+          <div className="lg:col-span-3 h-96 bg-gray-100 rounded-2xl animate-pulse" />
+        </div>
+      </div>
+    );
+  }
+
+  if (isError || !learn) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
+        <div className="text-center max-w-md">
+          <h1 className="text-2xl font-bold text-gray-900">Cannot load course</h1>
+          <p className="mt-2 text-sm text-gray-600">
+            You may not be enrolled in this course, or it may not exist.
+          </p>
+          <Link
+            to="/courses"
+            className="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+          >
+            Back to catalog
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // Still waiting for the redirect to a lesson
+  if (!currentLesson) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
+        <p className="text-sm text-gray-500">Opening course...</p>
+      </div>
+    );
+  }
+
+  const lastWasCompleted =
+    learn.enrollment.status === 'COMPLETED' ||
+    (learn.progress.completedLessons === learn.progress.totalLessons &&
+      learn.progress.totalLessons > 0);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3">
+          <Link
+            to={`/courses/${courseSlug}`}
+            className="text-sm text-blue-600 hover:underline shrink-0"
+          >
+            ← Course
+          </Link>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-sm font-semibold text-gray-900 truncate">{learn.course.title}</h1>
+            <p className="text-xs text-gray-500 truncate">
+              {learn.course.instructor} · {learn.progress.completedLessons}/
+              {learn.progress.totalLessons} complete
+            </p>
+          </div>
+          <button
+            onClick={() => setShowOutline((v) => !v)}
+            className="lg:hidden rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
+          >
+            {showOutline ? 'Hide' : 'Outline'}
+          </button>
+        </div>
+      </header>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Sidebar */}
+          <div
+            className={`${showOutline ? 'block' : 'hidden'} lg:block lg:col-span-1 lg:sticky lg:top-20 lg:self-start`}
+          >
+            <LearningSidebar
+              courseSlug={courseSlug!}
+              modules={learn.modules}
+              progress={learn.progress}
+            />
+          </div>
+
+          {/* Main content */}
+          <div className="lg:col-span-3">
+            <div className="mb-4">
+              <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                <span>{currentLesson.type}</span>
+                {currentLesson.isCompleted && (
+                  <span className="inline-block rounded-full bg-green-100 px-2 py-0.5 font-medium text-green-700">
+                    ✓ Completed
+                  </span>
+                )}
+              </div>
+              <h2 className="text-xl font-bold text-gray-900">{currentLesson.title}</h2>
+            </div>
+
+            <LessonContent lesson={currentLesson} />
+
+            {error && (
+              <div className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+                {error}
+              </div>
+            )}
+
+            {/* Completion banner */}
+                        {lastWasCompleted && (
+              <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-5">
+                <div className="flex items-start gap-3">
+                  <span className="text-2xl">🎉</span>
+                  <div className="flex-1">
+                    <h3 className="text-base font-semibold text-green-900">
+                      Course completed!
+                    </h3>
+                    <p className="mt-1 text-sm text-green-700">
+                      You&apos;ve finished all {learn.progress.totalLessons} lessons in this course.
+                      {learn.enrollment.certificateNumber && (
+                        <>
+                          {' '}Your certificate{' '}
+                          <strong>{learn.enrollment.certificateNumber}</strong>{' '}
+                          has been issued.
+                        </>
+                      )}
+                    </p>
+                    {learn.enrollment.certificateId && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <Link
+                          to={`/certificates/${learn.enrollment.certificateId}`}
+                          className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+                        >
+                          View certificate
+                        </Link>
+                        {learn.enrollment.certificateNumber && (
+                          <Link
+                            to={`/verify-certificate/${learn.enrollment.certificateNumber}`}
+                            className="rounded-lg border border-green-300 px-4 py-2 text-sm font-medium text-green-800 hover:bg-green-100"
+                          >
+                            Public verify page
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex gap-2">
+                {prevLesson && (
+                  <Link
+                    to={`/learn/${courseSlug}/${prevLesson.id}`}
+                    className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                  >
+                    ← Previous
+                  </Link>
+                )}
+              </div>
+
+              <div className="flex gap-2">
+                <button
+                  onClick={handleToggleComplete}
+                  disabled={busy}
+                  className={`rounded-lg px-5 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                    currentLesson.isCompleted
+                      ? 'bg-gray-500 hover:bg-gray-600'
+                      : 'bg-blue-600 hover:bg-blue-700'
+                  }`}
+                >
+                  {busy
+                    ? 'Updating...'
+                    : currentLesson.isCompleted
+                      ? 'Mark as not complete'
+                      : 'Mark complete'}
+                </button>
+
+                {nextLesson && (
+                  <Link
+                    to={`/learn/${courseSlug}/${nextLesson.id}`}
+                    className="rounded-lg bg-green-600 px-5 py-2 text-sm font-medium text-white hover:bg-green-700"
+                  >
+                    Next lesson →
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

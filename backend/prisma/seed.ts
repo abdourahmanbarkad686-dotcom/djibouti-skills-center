@@ -1,4 +1,4 @@
-import { PrismaClient, Role, CourseStatus, CourseLevel, LessonType } from '@prisma/client';
+﻿import { PrismaClient, Role, CourseStatus, CourseLevel, LessonType } from '@prisma/client';
 import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
@@ -6,16 +6,16 @@ const prisma = new PrismaClient();
 const SALT_ROUNDS = 12;
 
 async function main() {
-  console.log('🌱 Seeding DjiboutiLearn database...\n');
+  console.log('ðŸŒ± Seeding Djibouti Skills Center database...\n');
 
   // ---------- Users ----------
   const passwordHash = await bcrypt.hash('Password123!', SALT_ROUNDS);
 
     const admin = await prisma.user.upsert({
-    where: { email: 'admin@djiboutilearn.com' },
+    where: { email: 'admin@Djibouti Skills Center.com' },
     update: { fullName: 'ABDOURAHMAN BARKAD' },
     create: {
-      email: 'admin@djiboutilearn.com',
+      email: 'admin@Djibouti Skills Center.com',
       passwordHash,
       fullName: 'ABDOURAHMAN BARKAD',
       role: Role.ADMIN,
@@ -23,13 +23,13 @@ async function main() {
       emailVerifiedAt: new Date(),
     },
   });
-  console.log(`✓ Admin:      ${admin.email}  (password: Password123!)`);
+  console.log(`âœ“ Admin:      ${admin.email}  (password: Password123!)`);
 
   const teacher = await prisma.user.upsert({
-    where: { email: 'teacher@djiboutilearn.com' },
+    where: { email: 'teacher@Djibouti Skills Center.com' },
     update: {},
     create: {
-      email: 'teacher@djiboutilearn.com',
+      email: 'teacher@Djibouti Skills Center.com',
       passwordHash,
       fullName: 'Ahmed Omar',
       role: Role.TEACHER,
@@ -44,7 +44,7 @@ async function main() {
       },
     },
   });
-  console.log(`✓ Teacher:    ${teacher.email}  (password: Password123!)`);
+  console.log(`âœ“ Teacher:    ${teacher.email}  (password: Password123!)`);
 
   const student1 = await prisma.user.upsert({
     where: { email: 'sara@example.com' },
@@ -70,7 +70,7 @@ async function main() {
       },
     },
   });
-  console.log(`✓ Student:    ${student1.email}  (password: Password123!)`);
+  console.log(`âœ“ Student:    ${student1.email}  (password: Password123!)`);
 
   const student2 = await prisma.user.upsert({
     where: { email: 'youssef@example.com' },
@@ -91,7 +91,7 @@ async function main() {
       },
     },
   });
-  console.log(`✓ Student:    ${student2.email}  (password: Password123!)`);
+  console.log(`âœ“ Student:    ${student2.email}  (password: Password123!)`);
 
   // ---------- Categories ----------
   const categories = await Promise.all([
@@ -123,7 +123,7 @@ async function main() {
       },
     }),
   ]);
-  console.log(`✓ Categories: ${categories.length} created`);
+  console.log(`âœ“ Categories: ${categories.length} created`);
 
   // ---------- Skills ----------
   const skillNames = [
@@ -148,7 +148,7 @@ async function main() {
       }),
     ),
   );
-  console.log(`✓ Skills:     ${skills.length} created`);
+  console.log(`âœ“ Skills:     ${skills.length} created`);
 
   // ---------- Course 1: React Basics (published) ----------
   const webCategory = categories.find((c) => c.slug === 'web-development')!;
@@ -282,7 +282,7 @@ async function main() {
       },
     },
   });
-  console.log(`✓ Course 1:   ${course1.title} [${course1.status}]`);
+  console.log(`âœ“ Course 1:   ${course1.title} [${course1.status}]`);
 
   // ---------- Course 2: Python for Data Science (draft) ----------
   const dataCategory = categories.find((c) => c.slug === 'data-science')!;
@@ -325,7 +325,7 @@ async function main() {
       },
     },
   });
-  console.log(`✓ Course 2:   ${course2.title} [${course2.status}]`);
+  console.log(`âœ“ Course 2:   ${course2.title} [${course2.status}]`);
 
   // ---------- Course 3: Digital Marketing (pending review) ----------
   const marketingCategory = categories.find((c) => c.slug === 'digital-marketing')!;
@@ -368,7 +368,7 @@ async function main() {
       },
     },
   });
-  console.log(`✓ Course 3:   ${course3.title} [${course3.status}]`);
+  console.log(`âœ“ Course 3:   ${course3.title} [${course3.status}]`);
 
   // ---------- Enrollment: Sara in React Basics ----------
   const enrollment = await prisma.enrollment.upsert({
@@ -380,19 +380,19 @@ async function main() {
       status: 'ACTIVE',
     },
   });
-  console.log(`✓ Enrollment: ${student1.fullName} → ${course1.title}`);
+  console.log(`âœ“ Enrollment: ${student1.fullName} â†’ ${course1.title}`);
 
-  console.log('\n🎉 Seed complete!\n');
+  console.log('\nðŸŽ‰ Seed complete!\n');
   console.log('Login credentials (all users):');
-  console.log('  admin@djiboutilearn.com     / Password123!   (ADMIN)');
-  console.log('  teacher@djiboutilearn.com   / Password123!   (TEACHER)');
+  console.log('  admin@Djibouti Skills Center.com     / Password123!   (ADMIN)');
+  console.log('  teacher@Djibouti Skills Center.com   / Password123!   (TEACHER)');
   console.log('  sara@example.com            / Password123!   (STUDENT)');
   console.log('  youssef@example.com         / Password123!   (STUDENT)\n');
 }
 
 main()
   .catch((e) => {
-    console.error('❌ Seed failed:');
+    console.error('âŒ Seed failed:');
     console.error(e);
     process.exit(1);
   })

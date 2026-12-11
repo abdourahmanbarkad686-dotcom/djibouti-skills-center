@@ -1,4 +1,4 @@
-import type { CertificateDetail } from '../../../types';
+﻿import type { CertificateDetail } from '../../../types';
 
 function formatDate(iso: string, locale: string): string {
   return new Date(iso).toLocaleDateString(locale, {
@@ -35,7 +35,7 @@ export async function downloadCertificatePdf(
   doc.setFontSize(10);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(37, 99, 235);
-  doc.text('DJIBOUTILEARN', cx, 35, { align: 'center' });
+  doc.text('Djibouti Skills Center', cx, 35, { align: 'center' });
 
   doc.setFontSize(32);
   doc.setFont('times', 'bold');
@@ -106,5 +106,5 @@ export async function downloadCertificatePdf(
   doc.text(verifyUrl, W - 20, bottomY - 4, { align: 'right' });
   doc.text('Verify online', W - 20, bottomY + 1, { align: 'right' });
 
-  doc.save(`DjiboutiLearn-${cert.number}.pdf`);
+  doc.save(`Djibouti Skills Center-${cert.number}.pdf`);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -57,7 +57,7 @@ export function PwaInstallPrompt() {
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-gray-900">
-            {t('pwa.installTitle', { defaultValue: 'Install DjiboutiLearn' })}
+            {t('pwa.installTitle', { defaultValue: 'Install Djibouti Skills Center' })}
           </p>
           <p className="mt-1 text-xs text-gray-600">
             {t('pwa.installDesc', {
@@ -70,7 +70,7 @@ export function PwaInstallPrompt() {
           className="shrink-0 text-gray-400 hover:text-gray-600 text-lg leading-none"
           aria-label="Dismiss"
         >
-          ×
+          Ã—
         </button>
       </div>
       <div className="mt-3 flex gap-2">

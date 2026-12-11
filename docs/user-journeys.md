@@ -1,14 +1,14 @@
-# DjiboutiLearn — User Journeys
+﻿# Djibouti Skills Center â€” User Journeys
 
 These are the end-to-end stories each role experiences. Every screen, API
 endpoint, and test ultimately serves one of these journeys.
 
-## Journey 1 — Sara becomes a certified learner
+## Journey 1 â€” Sara becomes a certified learner
 
 **Role:** Student
 **Goal:** Learn web development and share a verifiable certificate.
 
-1. Sara lands on the home page and reads what DjiboutiLearn offers.
+1. Sara lands on the home page and reads what Djibouti Skills Center offers.
 2. She clicks "Sign Up", chooses "Student", and registers with email + password.
 3. She verifies her email via the link sent to her inbox.
 4. She logs in and lands on her empty dashboard.
@@ -26,7 +26,7 @@ endpoint, and test ultimately serves one of these journeys.
 16. She sends the link to a recruiter, who opens
     `/verify-certificate/DJL-2026-000042` and sees the valid certificate.
 
-## Journey 2 — Ahmed publishes his first course
+## Journey 2 â€” Ahmed publishes his first course
 
 **Role:** Teacher
 **Goal:** Publish a course and see students enroll.
@@ -47,7 +47,7 @@ endpoint, and test ultimately serves one of these journeys.
 13. Two days later, students start enrolling.
 14. He opens the course analytics page and sees 12 students, 4 completions.
 
-## Journey 3 — Fatima approves content as Admin
+## Journey 3 â€” Fatima approves content as Admin
 
 **Role:** Administrator
 **Goal:** Keep the catalog high-quality and clean.
@@ -69,7 +69,7 @@ endpoint, and test ultimately serves one of these journeys.
     suspends it after reviewing recent activity.
 11. Every action she took is logged in the audit log.
 
-## Journey 4 — Omar hires through DjiboutiLearn (Phase 10)
+## Journey 4 â€” Omar hires through Djibouti Skills Center (Phase 10)
 
 **Role:** Company / Employer
 **Goal:** Hire an intern with verified skills.
@@ -77,7 +77,7 @@ endpoint, and test ultimately serves one of these journeys.
 1. Omar registers as a "Company".
 2. He completes the company profile and submits for verification.
 3. An admin verifies the company.
-4. Omar posts an internship: "Frontend Intern — 3 months".
+4. Omar posts an internship: "Frontend Intern â€” 3 months".
 5. Sara sees the internship on the public Jobs page.
 6. She clicks "Apply" and attaches her CV and portfolio links.
 7. Omar receives the application and views Sara's profile:
@@ -88,7 +88,7 @@ endpoint, and test ultimately serves one of these journeys.
 9. Sara receives a notification and a message.
 10. They communicate through the platform.
 
-## Journey 5 — Institut Supérieur shares a cohort (post-MVP)
+## Journey 5 â€” Institut SupÃ©rieur shares a cohort (post-MVP)
 
 **Role:** Institute
 **Goal:** Deliver a blended learning program to its students.

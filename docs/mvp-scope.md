@@ -1,4 +1,4 @@
-# DjiboutiLearn — MVP Scope
+﻿# Djibouti Skills Center â€” MVP Scope
 
 ## IN SCOPE (Phases 0-9)
 

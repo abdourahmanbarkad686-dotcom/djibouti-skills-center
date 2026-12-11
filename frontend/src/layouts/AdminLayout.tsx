@@ -33,8 +33,8 @@ export function AdminLayout() {
           {/* Logo + badge */}
           <div className="flex items-center gap-3 shrink-0">
             <Link to="/admin" className="text-xl font-bold text-gray-900">
-              Djibouti<span className="text-blue-600">Learn</span>
-            </Link>
+  Djibouti <span className="text-blue-600">Skills</span> Center
+</Link>
             <span className="hidden sm:inline-block rounded-full bg-red-100 text-red-700 px-2 py-0.5 text-xs font-medium">
               {t('admin.badge')}
             </span>

@@ -1,10 +1,10 @@
-import crypto from 'crypto';
+﻿import crypto from 'crypto';
 import { AppError } from '../../utils/AppError.js';
 import { writeAudit } from '../../utils/audit.js';
 import { certificateRepository } from './certificate.repository.js';
 import { prisma } from '../../config/database.js';
 
-const ISSUER_NAME = 'DjiboutiLearn';
+const ISSUER_NAME = 'Djibouti Skills Center';
 
 function generateVerificationHash(): string {
   return crypto.randomBytes(32).toString('hex');
@@ -109,9 +109,9 @@ export const certificateService = {
 
   /**
    * Public verification. No auth required.
-   * - Unknown number → throws 404
-   * - Revoked → returns valid: false with a reason (200)
-   * - Valid → returns valid: true with public-safe data (200)
+   * - Unknown number â†’ throws 404
+   * - Revoked â†’ returns valid: false with a reason (200)
+   * - Valid â†’ returns valid: true with public-safe data (200)
    */
   async verify(number: string) {
     const cert = await certificateRepository.findByNumber(number);
@@ -124,7 +124,7 @@ export const certificateService = {
       );
     }
 
-    // Bump verification count in the background — do not block the response
+    // Bump verification count in the background â€” do not block the response
     if (cert.verification) {
       void certificateRepository.recordVerification(cert.id).catch(() => {});
     }

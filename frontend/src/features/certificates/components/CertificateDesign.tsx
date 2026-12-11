@@ -20,7 +20,7 @@ function formatDate(iso: string): string {
 export function CertificateDesign({ data, isRevoked = false }: CertificateDesignProps) {
   const studentName = isDetail(data) ? data.student.fullName : data.studentName ?? '';
   const courseTitle = isDetail(data) ? data.course.title : data.courseTitle ?? '';
-  const issuerName = isDetail(data) ? data.issuerName : data.issuerName ?? 'DjiboutiLearn';
+  const issuerName = isDetail(data) ? data.issuerName : data.issuerName ?? 'Djibouti Skills Center';
 
   const verifyUrl = `${window.location.origin}/verify-certificate/${data.number}`;
 
@@ -47,7 +47,7 @@ export function CertificateDesign({ data, isRevoked = false }: CertificateDesign
 
       <div className="relative h-full flex flex-col items-center justify-center px-16 py-8 text-center">
         <p className="text-xs font-semibold tracking-[0.3em] text-blue-600">
-          DJIBOUTILEARN
+          Djibouti Skills Center
         </p>
 
         <h1 className="mt-3 text-3xl md:text-4xl font-serif font-bold text-slate-900">

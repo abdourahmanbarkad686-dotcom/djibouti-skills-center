@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+﻿import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'pwa-192x192.svg', 'pwa-512x512.svg'],
       manifest: {
-        name: 'DjiboutiLearn',
-        short_name: 'DjiboutiLearn',
+        name: 'Djibouti Skills Center',
+        short_name: 'Djibouti Skills Center',
         description:
           'Learn skills, earn certificates, and connect with opportunities in Djibouti.',
         theme_color: '#2563eb',

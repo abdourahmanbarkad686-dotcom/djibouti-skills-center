@@ -11,9 +11,9 @@ interface AuthLayoutProps {
 export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProps) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4 py-12">
-      <Link to="/" className="mb-8 text-3xl font-bold text-gray-900">
-        Djibouti<span className="text-blue-600">Learn</span>
-      </Link>
+     <Link to="/" className="mb-8 text-3xl font-bold text-gray-900">
+  Djibouti <span className="text-blue-600">Skills</span> Center
+</Link>
 
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
         <div className="mb-6">

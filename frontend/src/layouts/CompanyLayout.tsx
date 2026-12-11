@@ -36,8 +36,8 @@ export function CompanyLayout() {
         
           <div className="flex items-center gap-3">
             <Link to="/company" className="text-xl font-bold text-gray-900">
-              Djibouti<span className="text-blue-600">Learn</span>
-            </Link>
+  Djibouti <span className="text-blue-600">Skills</span> Center
+</Link>
             <span className="hidden sm:inline-block rounded-full bg-purple-100 text-purple-700 px-2 py-0.5 text-xs font-medium">
               {t('company.badge')}
             </span>

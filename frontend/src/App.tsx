@@ -218,7 +218,7 @@ function App() {
   if (isHydrating) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-sm text-gray-500">Loading DjiboutiLearn...</p>
+        <p className="text-sm text-gray-500">Loading Djibouti Skills Center...</p>
       </div>
     );
   }
@@ -365,9 +365,9 @@ function PublicWithNav() {
       <header className="bg-white border-b border-gray-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
-            <Link to="/" className="text-xl font-bold text-gray-900">
-              Djibouti<span className="text-blue-600">Learn</span>
-            </Link>
+            <Link to="/" className="text-xl font-bold text-gray-900 shrink-0">
+  Djibouti <span className="text-blue-600">Skills</span> Center
+</Link>
             <nav className="flex items-center gap-3">
               <Link
                 to="/courses"

@@ -1,4 +1,4 @@
-# DjiboutiLearn — Requirements
+﻿# Djibouti Skills Center â€” Requirements
 
 **Version:** 1.0
 **Status:** Approved for MVP
@@ -6,10 +6,10 @@
 
 ## 1. Project Overview
 
-DjiboutiLearn is a multilingual e-learning and skills platform that connects
+Djibouti Skills Center is a multilingual e-learning and skills platform that connects
 students, teachers, institutes, and companies. Its core loop is:
 
-> Learn → Practice → Assess → Certify → Build Skills → Find Opportunities
+> Learn â†’ Practice â†’ Assess â†’ Certify â†’ Build Skills â†’ Find Opportunities
 
 Initial market: Djibouti. Designed to expand to other countries later.
 
@@ -33,7 +33,7 @@ Initial market: Djibouti. Designed to expand to other countries later.
 - **FR-AUTH-004:** The system issues a short-lived access token (15 min) and
   a long-lived refresh token (7 days).
 - **FR-AUTH-005:** Refresh tokens are stored as HttpOnly cookies.
-- **FR-AUTH-006:** Passwords are hashed with bcrypt (cost ≥ 12).
+- **FR-AUTH-006:** Passwords are hashed with bcrypt (cost â‰¥ 12).
 - **FR-AUTH-007:** A user can request a password reset via email.
 - **FR-AUTH-008:** A user can verify their email address.
 - **FR-AUTH-009:** Backend enforces role-based authorization on every
@@ -83,7 +83,7 @@ Initial market: Djibouti. Designed to expand to other countries later.
 ### 3.5 Assessment (FR-ASSESS)
 
 - **FR-ASSESS-001:** A teacher can create multiple-choice questions with
-  2–6 options.
+  2â€“6 options.
 - **FR-ASSESS-002:** A student can attempt a quiz once per enrollment unless
   the teacher allows retakes.
 - **FR-ASSESS-003:** The system scores a quiz automatically.

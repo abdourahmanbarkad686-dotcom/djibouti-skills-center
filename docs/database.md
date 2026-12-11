@@ -1,4 +1,4 @@
-# DjiboutiLearn — Database Design
+﻿# Djibouti Skills Center â€” Database Design
 
 ## 1. Entity List (MVP)
 
@@ -19,23 +19,23 @@ Message, Review, Translation.
 
 ## 2. ERD (text)
 
-    User 1─┬─0..1 StudentProfile
-           ├─0..1 TeacherProfile
-           ├─*    UserRole
-           ├─*    Enrollment        ─► Course
-           ├─*    LessonProgress    ─► Lesson
-           ├─*    CourseProgress    ─► Course
-           ├─*    QuizAttempt       ─► Quiz
-           ├─*    Certificate       ─► Course
-           └─*    Notification
+    User 1â”€â”¬â”€0..1 StudentProfile
+           â”œâ”€0..1 TeacherProfile
+           â”œâ”€*    UserRole
+           â”œâ”€*    Enrollment        â”€â–º Course
+           â”œâ”€*    LessonProgress    â”€â–º Lesson
+           â”œâ”€*    CourseProgress    â”€â–º Course
+           â”œâ”€*    QuizAttempt       â”€â–º Quiz
+           â”œâ”€*    Certificate       â”€â–º Course
+           â””â”€*    Notification
 
-    Course ─┬─* CourseModule ─► Lesson ─► LessonResource
-            ├─* Quiz ─► Question ─► QuestionOption
-            ├─* CourseSkill ─► Skill
-            └─* Enrollment
+    Course â”€â”¬â”€* CourseModule â”€â–º Lesson â”€â–º LessonResource
+            â”œâ”€* Quiz â”€â–º Question â”€â–º QuestionOption
+            â”œâ”€* CourseSkill â”€â–º Skill
+            â””â”€* Enrollment
 
-    QuizAttempt ─► QuizAnswer ─► Question
-    Certificate ─► CertificateVerification
+    QuizAttempt â”€â–º QuizAnswer â”€â–º Question
+    Certificate â”€â–º CertificateVerification
 
 ## 3. Table Definitions (MVP)
 
@@ -62,7 +62,7 @@ Indexes: `email`, `role`, `status`, `created_at`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| user_id | uuid FK → users.id UNIQUE | |
+| user_id | uuid FK â†’ users.id UNIQUE | |
 | bio | text | |
 | languages | text[] | |
 | links | jsonb | github, linkedin, portfolio |
@@ -74,7 +74,7 @@ Indexes: `email`, `role`, `status`, `created_at`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| user_id | uuid FK → users.id UNIQUE | |
+| user_id | uuid FK â†’ users.id UNIQUE | |
 | bio | text | |
 | expertise | text[] | |
 | approved_at | timestamptz | NULL until admin approves |
@@ -105,8 +105,8 @@ Indexes: `email`, `role`, `status`, `created_at`.
 | title | varchar(200) | |
 | description | text | |
 | thumbnail_url | text | |
-| category_id | uuid FK → categories.id | |
-| instructor_id | uuid FK → users.id | |
+| category_id | uuid FK â†’ categories.id | |
+| instructor_id | uuid FK â†’ users.id | |
 | level | enum | BEGINNER, INTERMEDIATE, ADVANCED |
 | language | varchar(5) | en, fr, ar, so |
 | status | enum | DRAFT, PENDING_REVIEW, APPROVED, PUBLISHED, REJECTED, ARCHIVED |
@@ -121,7 +121,7 @@ Indexes: `slug`, `status`, `category_id`, `instructor_id`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| course_id | uuid FK → courses.id | ON DELETE CASCADE |
+| course_id | uuid FK â†’ courses.id | ON DELETE CASCADE |
 | title | varchar(200) | |
 | position | int | 0-based |
 
@@ -132,7 +132,7 @@ Unique: `(course_id, position)`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| module_id | uuid FK → course_modules.id | ON DELETE CASCADE |
+| module_id | uuid FK â†’ course_modules.id | ON DELETE CASCADE |
 | title | varchar(200) | |
 | type | enum | VIDEO, TEXT, PDF |
 | content_url | text | |
@@ -148,7 +148,7 @@ Unique: `(module_id, position)`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| lesson_id | uuid FK → lessons.id | ON DELETE CASCADE |
+| lesson_id | uuid FK â†’ lessons.id | ON DELETE CASCADE |
 | title | varchar(200) | |
 | url | text | |
 | mime_type | varchar(80) | |
@@ -166,8 +166,8 @@ Unique: `(module_id, position)`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| user_id | uuid FK → users.id | |
-| course_id | uuid FK → courses.id | |
+| user_id | uuid FK â†’ users.id | |
+| course_id | uuid FK â†’ courses.id | |
 | status | enum | ACTIVE, COMPLETED, DROPPED |
 | enrolled_at | timestamptz | |
 | completed_at | timestamptz | NULL |
@@ -294,7 +294,7 @@ Unique: `number`. Index: `user_id`, `course_id`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| owner_id | uuid FK → users.id | |
+| owner_id | uuid FK â†’ users.id | |
 | url | text | |
 | mime_type | varchar(80) | |
 | size_bytes | bigint | |
@@ -306,7 +306,7 @@ Unique: `number`. Index: `user_id`, `course_id`.
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| actor_id | uuid FK → users.id | |
+| actor_id | uuid FK â†’ users.id | |
 | action | varchar(80) | e.g. COURSE_APPROVED |
 | target_type | varchar(50) | |
 | target_id | uuid | |

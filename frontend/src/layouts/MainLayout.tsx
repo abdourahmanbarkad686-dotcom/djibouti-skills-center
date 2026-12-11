@@ -29,12 +29,9 @@ export function MainLayout() {
       <header className="bg-white border-b border-gray-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-4">
-            <Link
-              to={isTeacher ? '/teacher' : '/dashboard'}
-              className="text-xl font-bold text-gray-900 shrink-0"
-            >
-              Djibouti<span className="text-blue-600">Learn</span>
-            </Link>
+            <Link to={isTeacher ? '/teacher' : '/dashboard'} className="text-xl font-bold text-gray-900 shrink-0">
+  Djibouti <span className="text-blue-600">Skills</span> Center
+</Link>
            <div className="hidden md:block flex-1 max-w-xs">
               <GlobalSearch />
             </div>

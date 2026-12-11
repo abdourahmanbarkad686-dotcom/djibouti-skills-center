@@ -1,27 +1,27 @@
-# DjiboutiLearn — Architecture
+﻿# Djibouti Skills Center â€” Architecture
 
 ## 1. High-Level Diagram
 
     Browser (React SPA)
-        │  HTTPS / JSON
-        ▼
+        â”‚  HTTPS / JSON
+        â–¼
     Express API (Node.js)
-        │
-        ├──► Prisma ORM ──► PostgreSQL
-        ├──► S3-compatible storage (videos, PDFs, CVs)
-        └──► Redis (Phase 11+: caching, rate limits, sessions)
+        â”‚
+        â”œâ”€â”€â–º Prisma ORM â”€â”€â–º PostgreSQL
+        â”œâ”€â”€â–º S3-compatible storage (videos, PDFs, CVs)
+        â””â”€â”€â–º Redis (Phase 11+: caching, rate limits, sessions)
 
 ## 2. Repository Structure
 
-    djiboutilearn/
-    ├── frontend/     React + Vite + TypeScript
-    ├── backend/      Express + TypeScript + Prisma
-    ├── shared/       Shared types, Zod schemas, constants
-    ├── docs/         Planning and technical docs
-    ├── .github/      CI workflows
-    ├── docker-compose.yml
-    ├── README.md
-    └── .gitignore
+    Djibouti Skills Center/
+    â”œâ”€â”€ frontend/     React + Vite + TypeScript
+    â”œâ”€â”€ backend/      Express + TypeScript + Prisma
+    â”œâ”€â”€ shared/       Shared types, Zod schemas, constants
+    â”œâ”€â”€ docs/         Planning and technical docs
+    â”œâ”€â”€ .github/      CI workflows
+    â”œâ”€â”€ docker-compose.yml
+    â”œâ”€â”€ README.md
+    â””â”€â”€ .gitignore
 
 ## 3. Technology Stack
 
@@ -47,28 +47,28 @@
 Feature-sliced. Each feature owns its pages, hooks, API calls, and schemas.
 
     src/
-    ├── app/          App root, router, providers
-    ├── components/
-    │   ├── ui/       shadcn/ui primitives
-    │   ├── forms/    Form wrappers
-    │   ├── navigation/
-    │   ├── courses/
-    │   └── dashboard/
-    ├── features/
-    │   ├── auth/
-    │   ├── courses/
-    │   ├── learning/
-    │   ├── assessments/
-    │   ├── certificates/
-    │   ├── skills/
-    │   └── admin/
-    ├── layouts/      Public / Auth / Dashboard / Learning
-    ├── hooks/        Shared hooks
-    ├── services/     apiClient
-    ├── store/        Zustand stores
-    ├── types/
-    ├── utils/
-    └── main.tsx
+    â”œâ”€â”€ app/          App root, router, providers
+    â”œâ”€â”€ components/
+    â”‚   â”œâ”€â”€ ui/       shadcn/ui primitives
+    â”‚   â”œâ”€â”€ forms/    Form wrappers
+    â”‚   â”œâ”€â”€ navigation/
+    â”‚   â”œâ”€â”€ courses/
+    â”‚   â””â”€â”€ dashboard/
+    â”œâ”€â”€ features/
+    â”‚   â”œâ”€â”€ auth/
+    â”‚   â”œâ”€â”€ courses/
+    â”‚   â”œâ”€â”€ learning/
+    â”‚   â”œâ”€â”€ assessments/
+    â”‚   â”œâ”€â”€ certificates/
+    â”‚   â”œâ”€â”€ skills/
+    â”‚   â””â”€â”€ admin/
+    â”œâ”€â”€ layouts/      Public / Auth / Dashboard / Learning
+    â”œâ”€â”€ hooks/        Shared hooks
+    â”œâ”€â”€ services/     apiClient
+    â”œâ”€â”€ store/        Zustand stores
+    â”œâ”€â”€ types/
+    â”œâ”€â”€ utils/
+    â””â”€â”€ main.tsx
 
 **State management**
 
@@ -89,30 +89,30 @@ Feature-sliced. Each feature owns its pages, hooks, API calls, and schemas.
 
 Modular monolith. Each domain is a self-contained module with four layers:
 
-    routes → controller → service → repository → Prisma
+    routes â†’ controller â†’ service â†’ repository â†’ Prisma
 
     src/
-    ├── config/       env, db, storage
-    ├── middleware/   auth, validate, errorHandler, rateLimiter, logger
-    ├── modules/
-    │   ├── auth/
-    │   ├── users/
-    │   ├── courses/
-    │   ├── learning/
-    │   ├── assessments/
-    │   ├── certificates/
-    │   ├── skills/
-    │   └── admin/
-    ├── routes/       router index
-    ├── utils/        AppError, pagination
-    └── server.ts
+    â”œâ”€â”€ config/       env, db, storage
+    â”œâ”€â”€ middleware/   auth, validate, errorHandler, rateLimiter, logger
+    â”œâ”€â”€ modules/
+    â”‚   â”œâ”€â”€ auth/
+    â”‚   â”œâ”€â”€ users/
+    â”‚   â”œâ”€â”€ courses/
+    â”‚   â”œâ”€â”€ learning/
+    â”‚   â”œâ”€â”€ assessments/
+    â”‚   â”œâ”€â”€ certificates/
+    â”‚   â”œâ”€â”€ skills/
+    â”‚   â””â”€â”€ admin/
+    â”œâ”€â”€ routes/       router index
+    â”œâ”€â”€ utils/        AppError, pagination
+    â””â”€â”€ server.ts
 
 **Layer rules**
 
 | Layer | Does | Never does |
 |---|---|---|
-| Route | HTTP path → controller | Logic |
-| Controller | Parse → call service → respond | DB access |
+| Route | HTTP path â†’ controller | Logic |
+| Controller | Parse â†’ call service â†’ respond | DB access |
 | Service | Business logic, orchestration | HTTP |
 | Repository | Prisma queries | Business logic |
 
@@ -136,18 +136,18 @@ Documented via OpenAPI 3.0, generated from Zod schemas, served at
 
 - Passwords: bcrypt cost 12.
 - Refresh tokens: rotated on every use; old token family revoked.
-- Authorization: `requireAuth` → `requireRole([...])` → `requireOwnership`.
+- Authorization: `requireAuth` â†’ `requireRole([...])` â†’ `requireOwnership`.
 
 ## 8. Deployment Architecture
 
     Vercel (frontend static + CDN)
-        │
-        ▼
+        â”‚
+        â–¼
     Railway / Render (backend container)
-        │
-        ├──► Neon / Supabase (PostgreSQL)
-        ├──► Cloudflare R2 (S3-compatible storage)
-        └──► Upstash (Redis, Phase 11+)
+        â”‚
+        â”œâ”€â”€â–º Neon / Supabase (PostgreSQL)
+        â”œâ”€â”€â–º Cloudflare R2 (S3-compatible storage)
+        â””â”€â”€â–º Upstash (Redis, Phase 11+)
 
 ## 9. Security Checklist
 

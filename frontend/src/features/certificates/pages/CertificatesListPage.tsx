@@ -75,7 +75,7 @@ export function CertificatesListPage() {
             <div className="aspect-[297/210] bg-gradient-to-br from-blue-50 to-indigo-50 p-4 flex items-center justify-center">
               <div className="w-full h-full border-2 border-blue-600 flex flex-col items-center justify-center text-center">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-blue-600">
-                  DJIBOUTILEARN
+                  Djibouti Skills Center
                 </p>
                 <p className="mt-1 text-sm font-serif font-bold text-slate-900">
                   {t('certificates.certificate')}

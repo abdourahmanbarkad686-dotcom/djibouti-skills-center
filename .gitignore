@@ -40,8 +40,8 @@ Thumbs.db
 # Prisma local
 backend/prisma/migrations/dev.db*
 
-# Uploads (local dev)
-uploads/
+# Uploaded media files (local dev only)
+/backend/uploads/
 tmp/
 
 # Playwright

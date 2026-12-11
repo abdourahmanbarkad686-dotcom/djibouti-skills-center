@@ -1,4 +1,4 @@
-﻿import { createApp } from './app.js';
+import { createApp } from './app.js';
 import { env, allowedOrigins } from './config/env.js';
 
 const app = createApp();

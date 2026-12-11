@@ -1,4 +1,4 @@
-﻿import { PrismaClient, Role, CourseStatus, CourseLevel, LessonType } from '@prisma/client';
+import { PrismaClient, Role, CourseStatus, CourseLevel, LessonType } from '@prisma/client';
 import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();

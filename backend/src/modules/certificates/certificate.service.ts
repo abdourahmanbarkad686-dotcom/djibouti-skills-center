@@ -1,4 +1,4 @@
-﻿import crypto from 'crypto';
+import crypto from 'crypto';
 import { AppError } from '../../utils/AppError.js';
 import { writeAudit } from '../../utils/audit.js';
 import { certificateRepository } from './certificate.repository.js';
@@ -124,7 +124,7 @@ export const certificateService = {
       );
     }
 
-    // Bump verification count in the background â€” do not block the response
+    // Bump verification count in the background — do not block the response
     if (cert.verification) {
       void certificateRepository.recordVerification(cert.id).catch(() => {});
     }

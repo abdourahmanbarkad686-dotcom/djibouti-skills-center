@@ -1,4 +1,4 @@
-﻿export function CourseProgressBar({ percent }: { percent: number }) {
+export function CourseProgressBar({ percent }: { percent: number }) {
   const clamped = Math.max(0, Math.min(100, percent));
 
   return (

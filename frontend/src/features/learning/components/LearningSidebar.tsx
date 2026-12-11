@@ -1,4 +1,4 @@
-﻿import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import type { LearningModule, LearningProgress } from '../../../types';
 
 const LESSON_ICON: Record<string, string> = {

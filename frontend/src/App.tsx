@@ -1,4 +1,4 @@
-﻿import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import {
   BrowserRouter,
   Route,

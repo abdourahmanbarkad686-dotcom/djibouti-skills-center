@@ -1,4 +1,4 @@
-﻿// Djibouti Skills Center â€” Prisma Schema
+// Djibouti Skills Center — Prisma Schema
 // Source of truth: docs/database.md
 
 generator client {

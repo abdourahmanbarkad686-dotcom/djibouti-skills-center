@@ -1,4 +1,4 @@
-﻿import type { CertificateDetail, VerifyResult } from '../../../types';
+import type { CertificateDetail, VerifyResult } from '../../../types';
 
 interface CertificateDesignProps {
   data: CertificateDetail | VerifyResult['certificate'];

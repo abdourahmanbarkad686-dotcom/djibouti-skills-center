@@ -1,4 +1,4 @@
-﻿{
+{
   "common": {
     "loading": "Chargement...",
     "save": "Enregistrer",
@@ -258,7 +258,7 @@
         "approving": "Approbation...",
         "reject": "Rejeter",
         "cancel": "Annuler",
-        "reasonLabel": "Raison (min 10 caractÃ¨res â€” envoyÃ©e au formateur)",
+        "reasonLabel": "Raison (min 10 caractÃ¨res — envoyÃ©e au formateur)",
         "reasonPlaceholder": "ex. Corrigez les vidÃ©os cassÃ©es du module 2 et ajoutez des objectifs pÃ©dagogiques.",
         "reasonTooShort": "La raison doit contenir au moins 10 caractÃ¨res.",
         "confirmRejection": "Confirmer le rejet",
@@ -292,7 +292,7 @@
         "reactivateError": "Impossible de rÃ©activer. RÃ©essayez.",
         "loadError": "Impossible de charger les utilisateurs. Actualisez.",
         "noMatch": "Aucun utilisateur ne correspond.",
-        "showing": "Affichage {{start}}â€“{{end}} sur {{total}}",
+        "showing": "Affichage {{start}}–{{end}} sur {{total}}",
         "active": "Actif",
         "suspended": "Suspendu",
         "pending": "En attente",
@@ -324,7 +324,7 @@
         "revokeError": "Impossible de rÃ©voquer le certificat.",
         "loadError": "Impossible de charger les certificats. Actualisez.",
         "noMatch": "Aucun certificat ne correspond.",
-        "showing": "Affichage {{start}}â€“{{end}} sur {{total}}"
+        "showing": "Affichage {{start}}–{{end}} sur {{total}}"
       },
       "cats": {
         "title": "CatÃ©gories",
@@ -376,7 +376,7 @@
         "filterPlaceholder": "Filtrer par action (ex. COURSE_APPROVED, USER_, CATEGORY_)",
         "loadError": "Impossible de charger le journal. Actualisez.",
         "noMatch": "Aucune entrÃ©e ne correspond.",
-        "showing": "Affichage {{start}}â€“{{end}} sur {{total}}",
+        "showing": "Affichage {{start}}–{{end}} sur {{total}}",
         "actionLabel_COURSE_APPROVED": "a approuvÃ© un cours",
         "actionLabel_COURSE_REJECTED": "a rejetÃ© un cours",
         "actionLabel_USER_SUSPENDED": "a suspendu un utilisateur",
@@ -435,7 +435,7 @@
     }
   },
     "search": {
-    "placeholder": "Rechercher cours, emplois, compÃ©tencesâ€¦",
+    "placeholder": "Rechercher cours, emplois, compÃ©tences"¦",
     "courses": "Cours",
     "jobs": "Emplois",
     "skills": "CompÃ©tences",
@@ -519,8 +519,8 @@
     "videoFile": "Fichier vidÃ©o",
     "pdfFile": "Fichier PDF",
     "orPasteUrl": "Ou collez un lien YouTube / URL externe",
-    "youtubeDetected": "VidÃ©o YouTube dÃ©tectÃ©e â€” elle sera intÃ©grÃ©e dans le lecteur.",
-    "externalUrl": "URL externe â€” assurez-vous qu'elle pointe vers une vidÃ©o ou un PDF lisible.",
+    "youtubeDetected": "VidÃ©o YouTube dÃ©tectÃ©e — elle sera intÃ©grÃ©e dans le lecteur.",
+    "externalUrl": "URL externe — assurez-vous qu'elle pointe vers une vidÃ©o ou un PDF lisible.",
     "duration": "DurÃ©e (secondes, optionnel)",
     "freePreview": "AperÃ§u gratuit (visible par les Ã©tudiants non inscrits)",
     "addLesson": "Ajouter la leÃ§on",
@@ -540,8 +540,8 @@
     "stop": "ArrÃªter",
     "retake": "RÃ©enregistrer",
     "use": "Utiliser cet enregistrement",
-    "requesting": "En attente de l'autorisation camÃ©raâ€¦",
-    "uploading": "Envoi de l'enregistrementâ€¦",
+    "requesting": "En attente de l'autorisation camÃ©ra"¦",
+    "uploading": "Envoi de l'enregistrement"¦",
     "savedRecording": "Enregistrement sauvegardÃ©",
     "duration": "DurÃ©e :",
     "cameraDenied": "L'autorisation camÃ©ra/micro a Ã©tÃ© refusÃ©e. Autorisez l'accÃ¨s et rÃ©essayez.",
@@ -600,7 +600,7 @@
   "course": {
     "free": "Gratuit",
     "enroll": "S'inscrire maintenant",
-    "enrolled": "âœ“ Inscrit â€” Tableau de bord",
+    "enrolled": "âœ“ Inscrit — Tableau de bord",
     "continueLearning": "âœ“ Continuer l'apprentissage",
     "preview": "AperÃ§u",
     "curriculum": "Programme",

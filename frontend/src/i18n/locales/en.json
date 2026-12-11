@@ -1,4 +1,4 @@
-﻿{
+{
   "common": {
     "loading": "Loading...",
     "save": "Save",
@@ -259,7 +259,7 @@
         "approving": "Approving...",
         "reject": "Reject",
         "cancel": "Cancel",
-        "reasonLabel": "Reason (min 10 chars â€” sent to the instructor)",
+        "reasonLabel": "Reason (min 10 chars — sent to the instructor)",
         "reasonPlaceholder": "e.g. Please fix the broken video URLs in Module 2 and add learning objectives.",
         "reasonTooShort": "Rejection reason must be at least 10 characters.",
         "confirmRejection": "Confirm rejection",
@@ -293,7 +293,7 @@
         "reactivateError": "Could not reactivate. Please try again.",
         "loadError": "Failed to load users. Please refresh.",
         "noMatch": "No users match these filters.",
-        "showing": "Showing {{start}}â€“{{end}} of {{total}}",
+        "showing": "Showing {{start}}–{{end}} of {{total}}",
         "active": "Active",
         "suspended": "Suspended",
         "pending": "Pending",
@@ -325,7 +325,7 @@
         "revokeError": "Could not revoke certificate.",
         "loadError": "Failed to load certificates. Please refresh.",
         "noMatch": "No certificates match this filter.",
-        "showing": "Showing {{start}}â€“{{end}} of {{total}}"
+        "showing": "Showing {{start}}–{{end}} of {{total}}"
       },
       "cats": {
         "title": "Categories",
@@ -343,7 +343,7 @@
         "courseCount_one": "{{count}} course",
         "courseCount_other": "{{count}} courses",
         "confirmDelete": "Delete \"{{name}}\"? This cannot be undone.",
-        "cannotDelete": "{{count}} courses use this â€” cannot delete",
+        "cannotDelete": "{{count}} courses use this — cannot delete",
         "nameTooShort": "Name must be at least 2 characters.",
         "duplicateError": "A category with this name already exists",
         "createError": "Could not create category.",
@@ -363,7 +363,7 @@
         "courseCount_one": "{{count}} course",
         "courseCount_other": "{{count}} courses",
         "confirmDelete": "Delete skill \"{{name}}\"?",
-        "cannotDelete": "{{count}} courses use this â€” cannot delete",
+        "cannotDelete": "{{count}} courses use this — cannot delete",
         "nameRequired": "Name is required.",
         "duplicateError": "A skill with this name already exists",
         "createError": "Could not create skill.",
@@ -377,7 +377,7 @@
         "filterPlaceholder": "Filter by action (e.g. COURSE_APPROVED, USER_, CATEGORY_)",
         "loadError": "Failed to load audit log. Please refresh.",
         "noMatch": "No entries match this filter.",
-        "showing": "Showing {{start}}â€“{{end}} of {{total}}",
+        "showing": "Showing {{start}}–{{end}} of {{total}}",
         "actionLabel_COURSE_APPROVED": "approved a course",
         "actionLabel_COURSE_REJECTED": "rejected a course",
         "actionLabel_USER_SUSPENDED": "suspended a user",
@@ -436,7 +436,7 @@
     }
   },
     "search": {
-    "placeholder": "Search courses, jobs, skillsâ€¦",
+    "placeholder": "Search courses, jobs, skills"¦",
     "courses": "Courses",
     "jobs": "Jobs",
     "skills": "Skills",
@@ -520,8 +520,8 @@
     "videoFile": "Video file",
     "pdfFile": "PDF file",
     "orPasteUrl": "Or paste a YouTube link / external URL",
-    "youtubeDetected": "YouTube video detected â€” it will be embedded in the player.",
-    "externalUrl": "External URL â€” make sure it points to a playable video or PDF.",
+    "youtubeDetected": "YouTube video detected — it will be embedded in the player.",
+    "externalUrl": "External URL — make sure it points to a playable video or PDF.",
     "duration": "Duration (seconds, optional)",
     "freePreview": "Free preview (visible to non-enrolled students)",
     "addLesson": "Add lesson",
@@ -542,8 +542,8 @@
     "stop": "Stop recording",
     "retake": "Re-record",
     "use": "Use this recording",
-    "requesting": "Waiting for camera permissionâ€¦",
-    "uploading": "Uploading recordingâ€¦",
+    "requesting": "Waiting for camera permission"¦",
+    "uploading": "Uploading recording"¦",
     "savedRecording": "Recording saved",
     "duration": "Duration:",
     "cameraDenied": "Camera/microphone permission was denied. Please allow access and try again.",
@@ -602,7 +602,7 @@
   "course": {
     "free": "Free",
     "enroll": "Enroll now",
-    "enrolled": "âœ“ Enrolled â€” Go to Dashboard",
+    "enrolled": "âœ“ Enrolled — Go to Dashboard",
     "continueLearning": "âœ“ Continue learning",
     "preview": "Preview",
     "curriculum": "Curriculum",

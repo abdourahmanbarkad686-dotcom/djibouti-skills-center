@@ -44,6 +44,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Create .env.test (since it's gitignored)
+        run: |
+          echo "NODE_ENV=test" >> .env.test
+          echo "PORT=4001" >> .env.test
+          echo "FRONTEND_URL=http://localhost:5173" >> .env.test
+          echo "DATABASE_URL=postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn_test" >> .env.test
+          echo "JWT_ACCESS_SECRET=test_access_secret_at_least_sixteen_chars" >> .env.test
+          echo "JWT_REFRESH_SECRET=test_refresh_secret_at_least_sixteen_chars" >> .env.test
+          echo "ACCESS_TOKEN_EXPIRES_IN=15m" >> .env.test
+          echo "REFRESH_TOKEN_EXPIRES_IN=7d" >> .env.test
+
       - name: Apply migrations to test DB
         env:
           DATABASE_URL: postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn_test
@@ -56,12 +67,6 @@ jobs:
         run: npm run typecheck
 
       - name: Run tests
-        env:
-          DATABASE_URL: postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn_test
-          JWT_ACCESS_SECRET: test_access_secret_at_least_sixteen_chars
-          JWT_REFRESH_SECRET: test_refresh_secret_at_least_sixteen_chars
-          FRONTEND_URL: http://localhost:5173
-          NODE_ENV: test
         run: npm test
 
   frontend:
@@ -125,6 +130,18 @@ jobs:
         working-directory: backend
         run: npm ci
 
+      - name: Create backend .env (since it's gitignored)
+        working-directory: backend
+        run: |
+          echo "NODE_ENV=test" >> .env
+          echo "PORT=4000" >> .env
+          echo "FRONTEND_URL=http://localhost:5173" >> .env
+          echo "DATABASE_URL=postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn" >> .env
+          echo "JWT_ACCESS_SECRET=ci_access_secret_at_least_sixteen_chars" >> .env
+          echo "JWT_REFRESH_SECRET=ci_refresh_secret_at_least_sixteen_chars" >> .env
+          echo "ACCESS_TOKEN_EXPIRES_IN=15m" >> .env
+          echo "REFRESH_TOKEN_EXPIRES_IN=7d" >> .env
+
       - name: Apply migrations to dev DB
         working-directory: backend
         env:
@@ -137,11 +154,6 @@ jobs:
 
       - name: Seed dev DB
         working-directory: backend
-        env:
-          DATABASE_URL: postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn
-          JWT_ACCESS_SECRET: ci_access_secret_at_least_sixteen_chars
-          JWT_REFRESH_SECRET: ci_refresh_secret_at_least_sixteen_chars
-          FRONTEND_URL: http://localhost:5173
         run: npm run db:seed
 
       - name: Install frontend dependencies

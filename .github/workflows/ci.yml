@@ -61,6 +61,8 @@ jobs:
         run: npx prisma migrate deploy
 
       - name: Generate Prisma client
+        env:
+          DATABASE_URL: postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn_test
         run: npx prisma generate
 
       - name: Typecheck
@@ -150,10 +152,14 @@ jobs:
 
       - name: Generate Prisma client
         working-directory: backend
+        env:
+          DATABASE_URL: postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn
         run: npx prisma generate
 
       - name: Seed dev DB
         working-directory: backend
+        env:
+          DATABASE_URL: postgresql://djibouti:djibouti_dev@localhost:5432/djiboutilearn
         run: npm run db:seed
 
       - name: Install frontend dependencies

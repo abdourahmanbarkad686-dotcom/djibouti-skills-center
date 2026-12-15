@@ -447,8 +447,11 @@
     "creatingAccount": "Création du compte...",
     "createAccount": "Créer un compte"
   },
-  "home": {
-    "tagline": "Apprenez des compétences, obtenez des certificats et saisissez les opportunités."
+   "home": {
+    "heroTitle": "Libérez votre potentiel à Djibouti",
+    "heroSubtitle": "Apprenez auprès d'experts locaux, obtenez des certificats vérifiés et connectez-vous directement avec les meilleurs employeurs.",
+    "browseCourses": "Parcourir les cours",
+    "joinTeacher": "Devenir instructeur"
   },
   "catalog": {
     "title": "Parcourir les cours",

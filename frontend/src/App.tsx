@@ -228,12 +228,20 @@ function App() {
       <BrowserRouter>
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
-            {/* ---------- Public ---------- */}
-            <Route path="/" element={<HomePage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/verify-certificate/:number" element={<VerifyCertificatePage />} />
-            <Route path="/verify-certificate" element={<VerifyCertificatePage />} />
+           {/* ---------- Public (no navbar) ---------- */}
+<Route path="/login" element={<LoginPage />} />
+<Route path="/register" element={<RegisterPage />} />
+<Route path="/verify-certificate/:number" element={<VerifyCertificatePage />} />
+<Route path="/verify-certificate" element={<VerifyCertificatePage />} />
+
+{/* ---------- Public (with navbar) ---------- */}
+<Route element={<PublicWithNav />}>
+  <Route path="/" element={<HomePage />} />
+  <Route path="/courses" element={<CatalogPage />} />
+  <Route path="/courses/:slug" element={<CourseDetailPage />} />
+  <Route path="/jobs" element={<JobsCatalogPage />} />
+  <Route path="/jobs/:id" element={<JobDetailPage />} />
+</Route>
 
             {/* ---------- Public catalog ---------- */}
             <Route element={<PublicWithNav />}>

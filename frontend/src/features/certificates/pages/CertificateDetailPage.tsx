@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,9 @@ export function CertificateDetailPage() {
   const [copied, setCopied] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [pdfLoading, setPdfLoading] = useState(false);
+  
+  // Ref to capture the certificate DOM for PDF export
+  const certificateRef = useRef<HTMLDivElement>(null);
 
   const { data: cert, isLoading, isError } = useQuery({
     queryKey: ['certificate', id],
@@ -61,7 +64,10 @@ export function CertificateDetailPage() {
     setPdfError(null);
     setPdfLoading(true);
     try {
-      await downloadCertificatePdf(cert!, i18n.language);
+      if (!certificateRef.current) throw new Error('Certificate not found');
+      
+      // Pass the DOM element to the PDF generator
+      await downloadCertificatePdf(cert!, certificateRef.current, i18n.language);
     } catch (err) {
       setPdfError(
         err instanceof Error ? err.message : 'Could not generate the PDF. Please try again.',
@@ -124,7 +130,11 @@ export function CertificateDetailPage() {
         </div>
       )}
 
-      <CertificateDesign data={cert} isRevoked={cert.status === 'REVOKED'} />
+      <CertificateDesign 
+        ref={certificateRef} 
+        data={cert} 
+        isRevoked={cert.status === 'REVOKED'} 
+      />
 
       <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-5">
         <h2 className="text-base font-semibold text-gray-900 mb-3">

@@ -447,8 +447,11 @@
     "creatingAccount": "Creating account...",
     "createAccount": "Create account"
   },
-  "home": {
-    "tagline": "Learn skills, earn certificates, and connect with opportunities."
+    "home": {
+    "heroTitle": "Unlock Your Potential in Djibouti",
+    "heroSubtitle": "Learn from local experts, earn verified certificates, and connect directly with top employers.",
+    "browseCourses": "Browse Courses",
+    "joinTeacher": "Become an Instructor"
   },
   "catalog": {
     "title": "Browse courses",

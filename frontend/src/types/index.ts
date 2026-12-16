@@ -789,3 +789,97 @@ export interface AdminAnalyticsOverview {
   };
   topCategories: Array<{ id: string; name: string; courseCount: number }>;
 }
+// ============================================================================
+// Quiz
+// ============================================================================
+
+export interface TeacherQuizListItem {
+  id: string;
+  courseId: string;
+  title: string;
+  passingScore: number;
+  maxAttempts: number;
+  createdAt: string;
+  _count?: {
+    questions: number;
+    attempts: number;
+  };
+}
+
+export interface TeacherQuestionOption {
+  id: string;
+  questionId: string;
+  text: string;
+  isCorrect: boolean;
+  position: number;
+}
+
+export interface TeacherQuestion {
+  id: string;
+  quizId: string;
+  text: string;
+  position: number;
+  options: TeacherQuestionOption[];
+}
+
+export interface TeacherQuizDetail extends TeacherQuizListItem {
+  course: {
+    id: string;
+    instructorId: string;
+    title: string;
+  };
+  questions: TeacherQuestion[];
+}
+
+export interface StudentQuizOption {
+  id: string;
+  text: string;
+}
+
+export interface StudentQuizQuestion {
+  id: string;
+  quizId: string;
+  text: string;
+  position: number;
+  options: StudentQuizOption[];
+}
+
+export interface StudentQuizAttempt {
+  id: string;
+  score: number;
+  passed: boolean;
+  submittedAt: string;
+}
+
+export interface StudentQuizTake {
+  quiz: {
+    id: string;
+    title: string;
+    passingScore: number;
+    maxAttempts: number;
+    courseId: string;
+    courseTitle: string;
+    courseSlug: string;
+    questions: StudentQuizQuestion[];
+  };
+  attempts: StudentQuizAttempt[];
+  alreadyPassed: boolean;
+  remainingAttempts: number;
+  canTake: boolean;
+}
+
+export interface QuizAttemptResult {
+  attempt: {
+    id: string;
+    score: number;
+    passed: boolean;
+    submittedAt: string;
+  };
+  correctAnswers: Record<string, string>;
+  certificate: { id: string; number: string } | null;
+}
+
+export interface QuizAnswerInput {
+  questionId: string;
+  optionId: string;
+}

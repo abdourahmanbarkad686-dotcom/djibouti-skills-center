@@ -44,6 +44,13 @@ import type {
   AdminCourseListItem,
   AdminCourseDetail,
   AuditLogEntry,
+    TeacherQuizListItem,
+  TeacherQuizDetail,
+  TeacherQuestion,
+  TeacherQuestionOption,
+  StudentQuizTake,
+  QuizAttemptResult,
+  QuizAnswerInput,
 } from '../types';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api/v1';
@@ -896,5 +903,115 @@ export const adminReviewsApi = {
 
   async delete(reviewId: string): Promise<void> {
     await apiClient.delete(`/admin/reviews/${reviewId}`);
+  },
+};
+// ---------- Quiz ----------
+export const quizApi = {
+  // ===== Teacher — quiz CRUD =====
+  async listForCourse(courseId: string): Promise<TeacherQuizListItem[]> {
+    const { data } = await apiClient.get<{ success: true; data: TeacherQuizListItem[] }>(
+      `/courses/${courseId}/quizzes`,
+    );
+    return data.data;
+  },
+
+  async getForTeacher(quizId: string): Promise<TeacherQuizDetail> {
+    const { data } = await apiClient.get<{ success: true; data: TeacherQuizDetail }>(
+      `/teacher/quizzes/${quizId}`,
+    );
+    return data.data;
+  },
+
+  async create(
+    courseId: string,
+    input: { title: string; passingScore: number; maxAttempts: number },
+  ): Promise<TeacherQuizListItem> {
+    const { data } = await apiClient.post<{ success: true; data: TeacherQuizListItem }>(
+      `/courses/${courseId}/quizzes`,
+      input,
+    );
+    return data.data;
+  },
+
+  async update(
+    quizId: string,
+    input: Partial<{ title: string; passingScore: number; maxAttempts: number }>,
+  ): Promise<TeacherQuizListItem> {
+    const { data } = await apiClient.patch<{ success: true; data: TeacherQuizListItem }>(
+      `/teacher/quizzes/${quizId}`,
+      input,
+    );
+    return data.data;
+  },
+
+  async remove(quizId: string): Promise<void> {
+    await apiClient.delete(`/teacher/quizzes/${quizId}`);
+  },
+
+  // ===== Teacher — questions =====
+  async addQuestion(quizId: string, text: string): Promise<TeacherQuestion> {
+    const { data } = await apiClient.post<{ success: true; data: TeacherQuestion }>(
+      `/teacher/quizzes/${quizId}/questions`,
+      { text },
+    );
+    return data.data;
+  },
+
+  async updateQuestion(questionId: string, text: string): Promise<TeacherQuestion> {
+    const { data } = await apiClient.patch<{ success: true; data: TeacherQuestion }>(
+      `/teacher/questions/${questionId}`,
+      { text },
+    );
+    return data.data;
+  },
+
+  async removeQuestion(questionId: string): Promise<void> {
+    await apiClient.delete(`/teacher/questions/${questionId}`);
+  },
+
+  // ===== Teacher — options =====
+  async addOption(
+    questionId: string,
+    input: { text: string; isCorrect: boolean },
+  ): Promise<TeacherQuestionOption> {
+    const { data } = await apiClient.post<{ success: true; data: TeacherQuestionOption }>(
+      `/teacher/questions/${questionId}/options`,
+      input,
+    );
+    return data.data;
+  },
+
+  async updateOption(
+    optionId: string,
+    input: { text?: string; isCorrect?: boolean },
+  ): Promise<TeacherQuestionOption> {
+    const { data } = await apiClient.patch<{ success: true; data: TeacherQuestionOption }>(
+      `/teacher/options/${optionId}`,
+      input,
+    );
+    return data.data;
+  },
+
+  async removeOption(optionId: string): Promise<void> {
+    await apiClient.delete(`/teacher/options/${optionId}`);
+  },
+
+  // ===== Student — take quiz =====
+  async getForStudent(quizId: string): Promise<StudentQuizTake> {
+    const { data } = await apiClient.get<{ success: true; data: StudentQuizTake }>(
+      `/quizzes/${quizId}/take`,
+    );
+    return data.data;
+  },
+
+  async submitAttempt(
+    quizId: string,
+    answers: QuizAnswerInput[],
+  ): Promise<QuizAttemptResult> {
+    const { data } = await apiClient.post<{ success: true; data: QuizAttemptResult }>(
+      `/quizzes/${quizId}/attempts`,
+      { answers },
+    );
+    return data.data;
   },
 };

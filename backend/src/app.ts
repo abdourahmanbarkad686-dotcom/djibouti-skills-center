@@ -23,6 +23,7 @@ import { reviewsRouter } from './modules/reviews/reviews.routes.js';
 import { analyticsRouter } from './modules/analytics/analytics.routes.js';
 import { skillsRouter } from './modules/skills/skills.routes.js';
 import { uploadsRouter } from './modules/uploads/uploads.routes.js';
+import { quizRouter } from './modules/quiz/quiz.routes.js';
 
 export function createApp(): express.Express {
   const app = express();
@@ -37,9 +38,29 @@ export function createApp(): express.Express {
           defaultSrc: ["'self'"],
           scriptSrc: ["'self'", "'unsafe-inline'"],
           styleSrc: ["'self'", "'unsafe-inline'"],
-          imgSrc: ["'self'", 'data:', 'https:', 'http://localhost:4000', 'http://localhost:5173', 'http://localhost:4173'],
-          mediaSrc: ["'self'", 'https:', 'blob:', 'http://localhost:4000', 'http://localhost:5173', 'http://localhost:4173'],
-          frameSrc: ["'self'", 'https:', 'http://localhost:4000', 'http://localhost:5173', 'http://localhost:4173'],
+          imgSrc: [
+            "'self'",
+            'data:',
+            'https:',
+            'http://localhost:4000',
+            'http://localhost:5173',
+            'http://localhost:4173',
+          ],
+          mediaSrc: [
+            "'self'",
+            'https:',
+            'blob:',
+            'http://localhost:4000',
+            'http://localhost:5173',
+            'http://localhost:4173',
+          ],
+          frameSrc: [
+            "'self'",
+            'https:',
+            'http://localhost:4000',
+            'http://localhost:5173',
+            'http://localhost:4173',
+          ],
           fontSrc: ["'self'", 'https:', 'data:'],
           connectSrc: ["'self'", 'https:', 'http://localhost:4000'],
           objectSrc: ["'none'"],
@@ -113,6 +134,7 @@ export function createApp(): express.Express {
   app.use('/api/v1', learningRouter);
   app.use('/api/v1', certificateRouter);
   app.use('/api/v1', careerRouter);
+  app.use('/api/v1', quizRouter);
   app.use('/api/v1/admin', adminRouter);
   app.use('/api/v1', reviewsRouter);
   app.use('/api/v1', analyticsRouter);

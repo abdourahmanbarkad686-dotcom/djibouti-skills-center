@@ -136,40 +136,18 @@ export const learningService = {
     );
 
     // Auto-complete enrollment when everything is done, then issue certificate.
-    // TODO (Phase 9): require quiz pass too.
+    // NOTE: `maybeIssueCertificate` now also requires all quizzes (if any) to be passed.
     let enrollmentStatus = enrollment.status;
     let certificateId: string | null = null;
 
     if (total > 0 && completed >= total && enrollment.status !== 'COMPLETED') {
-      await learningRepository.updateEnrollmentStatus(
-        userId,
-        courseId,
-        'COMPLETED',
-        new Date(),
-      );
-      enrollmentStatus = 'COMPLETED';
-
-            // Issue certificate (idempotent — returns existing if already issued)
-            try {
-        const { certificate } = await certificateService.issueCertificate(
-          userId,
-          courseId,
-        );
-        certificateId = certificate.id;
-
-        createNotification({
-          userId,
-          type: 'CERTIFICATE_ISSUED',
-          title: 'Certificate issued',
-          message: `Your certificate ${certificate.number} for "${enrollment.course.title}" is ready.`,
-          url: `/certificates/${certificate.id}`,
-          data: { certificateId: certificate.id, certificateNumber: certificate.number },
-        });
-      } catch (err) {
-        console.error('[CERT ISSUE FAILED]', err);
+      const cert = await maybeIssueCertificate(userId, courseId);
+      if (cert) {
+        enrollmentStatus = 'COMPLETED';
+        certificateId = cert.id;
       }
 
-      // Auto-derive student skills from the course's skills
+      // Auto-derive student skills from the course's skills regardless of quiz status
       try {
         await careerRepository.autoDeriveSkillsFromCourse(userId, courseId);
       } catch (err) {
@@ -263,3 +241,76 @@ export const learningService = {
     };
   },
 };
+
+/**
+ * Issues a certificate if and only if:
+ *   1. The student is enrolled
+ *   2. All lessons in the course are complete
+ *   3. All quizzes in the course (if any exist) have been passed by the student
+ *
+ * Also flips enrollment to COMPLETED and fires the notification.
+ * Idempotent — safe to call multiple times; returns existing cert if already issued.
+ *
+ * Exported so quiz.service.ts can call it after a passing quiz attempt.
+ */
+export async function maybeIssueCertificate(
+  userId: string,
+  courseId: string,
+): Promise<{ id: string; number: string } | null> {
+  // 1. Enrollment must exist
+  const enrollment = await prisma.enrollment.findUnique({
+    where: { userId_courseId: { userId, courseId } },
+    include: { course: { select: { title: true } } },
+  });
+  if (!enrollment) return null;
+
+  // 2. All lessons must be complete (progress is row-existence, no `completed` column)
+  const [totalLessons, completedLessons] = await Promise.all([
+    prisma.lesson.count({ where: { module: { courseId } } }),
+    prisma.lessonProgress.count({
+      where: { userId, lesson: { module: { courseId } } },
+    }),
+  ]);
+  if (totalLessons === 0 || completedLessons < totalLessons) return null;
+
+  // 3. All quizzes (if any) must be passed
+  const quizzes = await prisma.quiz.findMany({
+    where: { courseId },
+    select: { id: true },
+  });
+  if (quizzes.length > 0) {
+    const passed = await prisma.quizAttempt.findMany({
+      where: { userId, quizId: { in: quizzes.map((q) => q.id) }, passed: true },
+      select: { quizId: true },
+    });
+    const passedSet = new Set(passed.map((p) => p.quizId));
+    if (!quizzes.every((q) => passedSet.has(q.id))) return null;
+  }
+
+  // 4. Mark enrollment COMPLETED if not already
+  if (enrollment.status !== 'COMPLETED') {
+    await prisma.enrollment.update({
+      where: { id: enrollment.id },
+      data: { status: 'COMPLETED', completedAt: new Date() },
+    });
+  }
+
+  // 5. Issue certificate (idempotent) + notify
+  try {
+    const { certificate } = await certificateService.issueCertificate(userId, courseId);
+
+    createNotification({
+      userId,
+      type: 'CERTIFICATE_ISSUED',
+      title: 'Certificate issued',
+      message: `Your certificate ${certificate.number} for "${enrollment.course.title}" is ready.`,
+      url: `/certificates/${certificate.id}`,
+      data: { certificateId: certificate.id, certificateNumber: certificate.number },
+    });
+
+    return { id: certificate.id, number: certificate.number };
+  } catch (err) {
+    console.error('[CERT ISSUE FAILED]', err);
+    return null;
+  }
+}

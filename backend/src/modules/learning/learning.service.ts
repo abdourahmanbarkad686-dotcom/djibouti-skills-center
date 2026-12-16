@@ -23,6 +23,58 @@ export const learningService = {
 
     const completedLessonIds = progressRecords.map((p) => p.lessonId);
     const completedSet = new Set(completedLessonIds);
+        // ---------- Quiz status for this student ----------
+    const totalLessonsInCourse = enrollment.course.modules.reduce(
+      (sum, m) => sum + m.lessons.length,
+      0,
+    );
+    const lessonsComplete =
+      totalLessonsInCourse > 0 && completedLessonIds.length >= totalLessonsInCourse;
+
+    const quizzesRaw = await prisma.quiz.findMany({
+      where: { courseId },
+      orderBy: { createdAt: 'asc' },
+      include: { _count: { select: { questions: true } } },
+    });
+
+    const quizAttemptsRaw =
+      quizzesRaw.length > 0
+        ? await prisma.quizAttempt.findMany({
+            where: { userId, quizId: { in: quizzesRaw.map((q) => q.id) } },
+            orderBy: { startedAt: 'desc' },
+            select: {
+              id: true,
+              quizId: true,
+              score: true,
+              passed: true,
+              submittedAt: true,
+              startedAt: true,
+            },
+          })
+        : [];
+
+    const quizzes = quizzesRaw.map((q) => {
+      const attempts = quizAttemptsRaw.filter((a) => a.quizId === q.id);
+      const hasPassed = attempts.some((a) => a.passed);
+      const attemptsUsed = attempts.length;
+      const remainingAttempts = Math.max(0, q.maxAttempts - attemptsUsed);
+      const bestScore =
+        attempts.length > 0
+          ? Math.max(...attempts.map((a) => Number(a.score)))
+          : null;
+      return {
+        id: q.id,
+        title: q.title,
+        passingScore: q.passingScore,
+        maxAttempts: q.maxAttempts,
+        questionCount: q._count.questions,
+        hasPassed,
+        attemptsUsed,
+        remainingAttempts,
+        bestScore,
+        canTake: !hasPassed && remainingAttempts > 0 && lessonsComplete,
+      };
+    });
 
     // If the course is completed, surface the certificate so the player
     // can show a "View certificate" button immediately.
@@ -91,7 +143,7 @@ export const learningService = {
         completedLessonIds,
         suggestedLessonId,
       },
-      enrollment: {
+            enrollment: {
         id: enrollment.id,
         status: enrollment.status,
         enrolledAt: enrollment.enrolledAt,
@@ -99,6 +151,8 @@ export const learningService = {
         certificateId,
         certificateNumber,
       },
+      quizzes,
+      lessonsComplete,
     };
   },
 

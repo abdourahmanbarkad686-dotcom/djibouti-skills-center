@@ -263,6 +263,8 @@ export interface LearnContent {
   modules: LearningModule[];
   progress: LearningProgress;
   enrollment: LearningEnrollment;
+    quizzes?: CourseQuizStatus[];
+  lessonsComplete?: boolean;
 }
 
 export interface LessonProgressResult {
@@ -882,4 +884,16 @@ export interface QuizAttemptResult {
 export interface QuizAnswerInput {
   questionId: string;
   optionId: string;
+}
+export interface CourseQuizStatus {
+  id: string;
+  title: string;
+  passingScore: number;
+  maxAttempts: number;
+  questionCount: number;
+  hasPassed: boolean;
+  attemptsUsed: number;
+  remainingAttempts: number;
+  bestScore: number | null;
+  canTake: boolean;
 }

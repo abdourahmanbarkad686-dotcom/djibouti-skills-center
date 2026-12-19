@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { teacherApi } from '../../../services/apiClient';
 import { CourseStatusBadge } from '../components/CourseStatusBadge';
 import { ModuleCard } from '../components/ModuleCard';
+import { QuizBuilder } from '../components/QuizBuilder';
 import type { LessonFormValues } from '../components/LessonForm';
 import type { ApiError } from '../../../types';
 import axios from 'axios';
@@ -241,6 +242,9 @@ export function CourseBuilderPage() {
               {busy ? 'Submitting...' : 'Submit for review'}
             </button>
           )}
+                      <div className="mt-10">
+        <QuizBuilder courseId={course.id} editable={true} />
+      </div>
         </div>
       </div>
 

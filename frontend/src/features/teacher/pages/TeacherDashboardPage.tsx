@@ -61,7 +61,10 @@ export function TeacherDashboardPage() {
     return (
       <div className="space-y-4">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="rounded-2xl border border-gray-200 bg-white h-32 animate-pulse" />
+          <div
+            key={i}
+            className="rounded-2xl border border-gray-200 bg-white h-32 animate-pulse"
+          />
         ))}
       </div>
     );
@@ -157,21 +160,21 @@ export function TeacherDashboardPage() {
 
                 <div className="flex flex-wrap gap-2 shrink-0">
                   {isEditable && (
-                    <>
-                      <Link
-                        to={`/teacher/courses/${course.id}/edit`}
-                        className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
-                      >
-                        Edit
-                      </Link>
-                      <Link
-                        to={`/teacher/courses/${course.id}/build`}
-                        className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
-                      >
-                        Build content
-                      </Link>
-                    </>
+                    <Link
+                      to={`/teacher/courses/${course.id}/edit`}
+                      className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
+                    >
+                      Edit
+                    </Link>
                   )}
+
+                  <Link
+                    to={`/teacher/courses/${course.id}/build`}
+                    className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
+                  >
+                    {isEditable ? 'Build content' : 'Manage content'}
+                  </Link>
+
                   {canSubmit && (
                     <button
                       onClick={() => handleSubmit(course)}

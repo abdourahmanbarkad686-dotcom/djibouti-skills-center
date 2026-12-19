@@ -93,8 +93,9 @@ export async function addQuestion(quizId: string, text: string, userId: string, 
   if (role !== 'ADMIN' && quiz.course.instructorId !== userId) {
     throw new AppError(403, 'FORBIDDEN', 'Not your quiz');
   }
-  return prisma.question.create({
+   return prisma.question.create({
     data: { quizId, text, position: quiz._count.questions },
+    include: { options: { orderBy: { position: 'asc' } } },
   });
 }
 
@@ -107,7 +108,11 @@ export async function updateQuestion(questionId: string, text: string, userId: s
   if (role !== 'ADMIN' && q.quiz.course.instructorId !== userId) {
     throw new AppError(403, 'FORBIDDEN', 'Not your question');
   }
-  return prisma.question.update({ where: { id: questionId }, data: { text } });
+   return prisma.question.update({
+    where: { id: questionId },
+    data: { text },
+    include: { options: { orderBy: { position: 'asc' } } },
+  });
 }
 
 export async function deleteQuestion(questionId: string, userId: string, role: string) {

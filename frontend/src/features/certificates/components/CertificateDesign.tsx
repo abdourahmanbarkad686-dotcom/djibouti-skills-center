@@ -25,10 +25,13 @@ export const CertificateDesign = forwardRef<HTMLDivElement, CertificateDesignPro
     const issuerName = isDetail(data) ? data.issuerName : data.issuerName ?? 'Djibouti Skills Center';
     const verifyUrl = `${window.location.origin}/verify-certificate/${data.number}`;
 
-    // Brand Colors
+    // Brand Colors (inline hex — html2canvas cannot parse oklch from Tailwind v4)
     const navy = '#101D3A';
     const royal = '#2463D3';
     const gold = '#C7A45A';
+    const grayMuted = '#6b7280';      // replaces text-gray-500
+    const graySubtle = '#9ca3af';     // replaces text-gray-400
+    const red = '#ef4444';            // replaces text-red-500 / border-red-500
 
     return (
       <div
@@ -58,7 +61,10 @@ export const CertificateDesign = forwardRef<HTMLDivElement, CertificateDesignPro
         {/* Revoked Watermark */}
         {isRevoked && (
           <div className="absolute inset-0 flex items-center justify-center z-50 pointer-events-none">
-            <span className="text-red-500 text-8xl font-black tracking-widest rotate-[-20deg] opacity-30 border-8 border-red-500 p-4 rounded-xl">
+            <span
+              className="text-8xl font-black tracking-widest rotate-[-20deg] opacity-30 border-8 p-4 rounded-xl"
+              style={{ color: red, borderColor: red }}
+            >
               REVOKED
             </span>
           </div>
@@ -66,7 +72,6 @@ export const CertificateDesign = forwardRef<HTMLDivElement, CertificateDesignPro
 
         {/* Content Container */}
         <div className="relative h-full flex flex-col items-center justify-between px-16 py-12 text-center z-10">
-          
           {/* Header */}
           <div>
             <h2
@@ -85,24 +90,24 @@ export const CertificateDesign = forwardRef<HTMLDivElement, CertificateDesignPro
             <h1 className="text-4xl font-serif font-bold tracking-wide mt-4" style={{ color: navy }}>
               CERTIFICATE OF COMPLETION
             </h1>
-            
-            <p className="mt-8 text-sm uppercase tracking-widest text-gray-500">
+
+            <p className="mt-8 text-sm uppercase tracking-widest" style={{ color: grayMuted }}>
               This certificate is proudly presented to
             </p>
-            
+
             <h3
               className="mt-4 text-4xl font-bold italic"
               style={{ color: royal, fontFamily: 'serif' }}
             >
               {studentName}
             </h3>
-            
+
             <div className="w-24 h-px mx-auto mt-4" style={{ backgroundColor: gold }} />
-            
-            <p className="mt-6 text-sm uppercase tracking-widest text-gray-500">
+
+            <p className="mt-6 text-sm uppercase tracking-widest" style={{ color: grayMuted }}>
               For successfully completing the course
             </p>
-            
+
             <h4
               className="mt-3 text-2xl font-bold max-w-2xl mx-auto"
               style={{ color: navy, fontFamily: 'serif' }}
@@ -111,23 +116,40 @@ export const CertificateDesign = forwardRef<HTMLDivElement, CertificateDesignPro
             </h4>
           </div>
 
-          {/* Footer (Grid for perfect alignment) */}
+          {/* Footer */}
           <div className="w-full flex justify-between items-end text-left">
-            
             {/* Left: Date & Seal */}
             <div className="w-1/3 flex flex-col items-start gap-4">
               <div>
-                <p className="text-xs uppercase tracking-wider text-gray-400">Date of Issue</p>
-                <p className="text-sm font-semibold" style={{ color: navy }}>{formatDate(data.issuedAt)}</p>
+                <p className="text-xs uppercase tracking-wider" style={{ color: graySubtle }}>
+                  Date of Issue
+                </p>
+                <p className="text-sm font-semibold" style={{ color: navy }}>
+                  {formatDate(data.issuedAt)}
+                </p>
               </div>
-              
+
               {/* CSS Seal */}
               <div className="relative flex items-center justify-center w-20 h-20 mt-2">
-                 <div className="absolute inset-0 opacity-20" style={{ backgroundColor: gold, clipPath: 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)' }} />
-                 <div className="absolute inset-2 rounded-full border-2 flex flex-col items-center justify-center bg-white" style={{ borderColor: gold }}>
-                   <span className="text-[10px] font-bold leading-tight" style={{ color: royal }}>DSC</span>
-                   <span className="text-[8px] text-gray-500 leading-tight">VERIFIED</span>
-                 </div>
+                <div
+                  className="absolute inset-0 opacity-20"
+                  style={{
+                    backgroundColor: gold,
+                    clipPath:
+                      'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)',
+                  }}
+                />
+                <div
+                  className="absolute inset-2 rounded-full border-2 flex flex-col items-center justify-center bg-white"
+                  style={{ borderColor: gold }}
+                >
+                  <span className="text-[10px] font-bold leading-tight" style={{ color: royal }}>
+                    DSC
+                  </span>
+                  <span className="text-[8px] leading-tight" style={{ color: grayMuted }}>
+                    VERIFIED
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -137,29 +159,39 @@ export const CertificateDesign = forwardRef<HTMLDivElement, CertificateDesignPro
               <p className="text-xs font-bold uppercase tracking-widest" style={{ color: navy }}>
                 Authorized Signature
               </p>
-              <p className="text-[10px] text-gray-400">Director of Education</p>
+              <p className="text-[10px]" style={{ color: graySubtle }}>
+                Director of Education
+              </p>
             </div>
 
             {/* Right: Verification */}
             <div className="w-1/3 flex flex-col items-end text-right">
               <div>
-                <p className="text-xs uppercase tracking-wider text-gray-400">Certificate ID</p>
-                <p className="text-sm font-bold font-mono tracking-wider" style={{ color: navy }}>{data.number}</p>
+                <p className="text-xs uppercase tracking-wider" style={{ color: graySubtle }}>
+                  Certificate ID
+                </p>
+                <p className="text-sm font-bold font-mono tracking-wider" style={{ color: navy }}>
+                  {data.number}
+                </p>
               </div>
-              
+
               <div className="mt-4">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider">Verify Online At:</p>
-                <p className="text-xs font-medium mt-0.5 break-all max-w-[200px]" style={{ color: royal }}>
+                <p className="text-[10px] uppercase tracking-wider" style={{ color: graySubtle }}>
+                  Verify Online At:
+                </p>
+                <p
+                  className="text-xs font-medium mt-0.5 break-all max-w-[200px]"
+                  style={{ color: royal }}
+                >
                   {verifyUrl}
                 </p>
               </div>
             </div>
-            
           </div>
         </div>
       </div>
     );
-  }
+  },
 );
 
 CertificateDesign.displayName = 'CertificateDesign';

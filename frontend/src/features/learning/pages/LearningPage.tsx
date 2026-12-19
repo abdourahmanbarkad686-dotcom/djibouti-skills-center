@@ -4,16 +4,21 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { courseApi, learningApi } from '../../../services/apiClient';
 import { LearningSidebar } from '../components/LearningSidebar';
 import { LessonContent } from '../components/LessonContent';
+import { QuizPlayer } from '../components/QuizPlayer';
 import type { ApiError } from '../../../types';
 import axios from 'axios';
 
 export function LearningPage() {
-  const { courseSlug, lessonId } = useParams<{ courseSlug: string; lessonId?: string }>();
+  const { courseSlug, lessonId } = useParams<{
+    courseSlug: string;
+    lessonId?: string;
+  }>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showOutline, setShowOutline] = useState(false);
+  const [activeQuizId, setActiveQuizId] = useState<string | null>(null);
 
   // 1. Get course detail (need course ID to fetch learn content)
   const { data: detail } = useQuery({
@@ -23,7 +28,11 @@ export function LearningPage() {
   });
 
   // 2. Get learn content by ID
-  const { data: learn, isLoading, isError } = useQuery({
+  const {
+    data: learn,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ['learn', detail?.id],
     queryFn: () => learningApi.getLearnContent(detail!.id),
     enabled: !!detail?.id,
@@ -32,7 +41,9 @@ export function LearningPage() {
   // 3. Redirect to suggested lesson when opening /learn/:slug
   useEffect(() => {
     if (learn && !lessonId && learn.progress.suggestedLessonId) {
-      navigate(`/learn/${courseSlug}/${learn.progress.suggestedLessonId}`, { replace: true });
+      navigate(`/learn/${courseSlug}/${learn.progress.suggestedLessonId}`, {
+        replace: true,
+      });
     }
   }, [learn, lessonId, courseSlug, navigate]);
 
@@ -47,7 +58,9 @@ export function LearningPage() {
     return allLessons.find((l) => l.id === lessonId) ?? null;
   }, [allLessons, lessonId]);
 
-  const currentIndex = currentLesson ? allLessons.findIndex((l) => l.id === currentLesson.id) : -1;
+  const currentIndex = currentLesson
+    ? allLessons.findIndex((l) => l.id === currentLesson.id)
+    : -1;
   const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null;
   const nextLesson =
     currentIndex >= 0 && currentIndex < allLessons.length - 1
@@ -120,10 +133,15 @@ export function LearningPage() {
     );
   }
 
-  const lastWasCompleted =
-    learn.enrollment.status === 'COMPLETED' ||
-    (learn.progress.completedLessons === learn.progress.totalLessons &&
-      learn.progress.totalLessons > 0);
+  // ---------- Quiz-aware completion state ----------
+
+  const allLessonsDone =
+    learn.progress.totalLessons > 0 &&
+    learn.progress.completedLessons === learn.progress.totalLessons;
+  const firstQuiz = learn.quizzes?.[0] ?? null;
+  const courseTrulyComplete =
+    learn.enrollment.status === 'COMPLETED' || !!learn.enrollment.certificateId;
+  const activeQuiz = learn.quizzes?.find((q) => q.id === activeQuizId) ?? null;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -137,7 +155,9 @@ export function LearningPage() {
             ← Course
           </Link>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-gray-900 truncate">{learn.course.title}</h1>
+            <h1 className="text-sm font-semibold text-gray-900 truncate">
+              {learn.course.title}
+            </h1>
             <p className="text-xs text-gray-500 truncate">
               {learn.course.instructor} · {learn.progress.completedLessons}/
               {learn.progress.totalLessons} complete
@@ -176,7 +196,9 @@ export function LearningPage() {
                   </span>
                 )}
               </div>
-              <h2 className="text-xl font-bold text-gray-900">{currentLesson.title}</h2>
+              <h2 className="text-xl font-bold text-gray-900">
+                {currentLesson.title}
+              </h2>
             </div>
 
             <LessonContent lesson={currentLesson} />
@@ -187,8 +209,64 @@ export function LearningPage() {
               </div>
             )}
 
-            {/* Completion banner */}
-                        {lastWasCompleted && (
+            {/* ===== Quiz CTA (lessons complete, quiz not passed) ===== */}
+            {!courseTrulyComplete && allLessonsDone && firstQuiz && (
+              <div
+                className={`mt-6 rounded-2xl p-5 ${
+                  firstQuiz.canTake
+                    ? 'border border-blue-200 bg-blue-50'
+                    : 'border border-red-200 bg-red-50'
+                }`}
+              >
+                {firstQuiz.canTake ? (
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl">📝</span>
+                    <div className="flex-1">
+                      <h3 className="text-base font-semibold text-blue-900">
+                        Final step: pass the quiz
+                      </h3>
+                      <p className="mt-1 text-sm text-blue-800">
+                        You&apos;ve completed all {learn.progress.totalLessons}{' '}
+                        lessons. Pass{' '}
+                        <strong>&ldquo;{firstQuiz.title}&rdquo;</strong> (
+                        {firstQuiz.passingScore}%) to earn your certificate.
+                      </p>
+                      <p className="mt-1 text-xs text-blue-700">
+                        {firstQuiz.attemptsUsed} of {firstQuiz.maxAttempts}{' '}
+                        attempt{firstQuiz.maxAttempts !== 1 ? 's' : ''} used ·{' '}
+                        {firstQuiz.questionCount} question
+                        {firstQuiz.questionCount !== 1 ? 's' : ''}
+                      </p>
+                      <button
+                        onClick={() => setActiveQuizId(firstQuiz.id)}
+                        className="mt-3 rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                      >
+                        Take quiz
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl">⚠️</span>
+                    <div className="flex-1">
+                      <h3 className="text-base font-semibold text-red-900">
+                        No attempts remaining
+                      </h3>
+                      <p className="mt-1 text-sm text-red-800">
+                        You used all {firstQuiz.maxAttempts} attempt
+                        {firstQuiz.maxAttempts !== 1 ? 's' : ''} on{' '}
+                        <strong>&ldquo;{firstQuiz.title}&rdquo;</strong> without
+                        passing. The certificate for this course cannot be
+                        issued.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ===== Course complete + certificate ===== */}
+            {courseTrulyComplete && (
               <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-5">
                 <div className="flex items-start gap-3">
                   <span className="text-2xl">🎉</span>
@@ -197,10 +275,13 @@ export function LearningPage() {
                       Course completed!
                     </h3>
                     <p className="mt-1 text-sm text-green-700">
-                      You&apos;ve finished all {learn.progress.totalLessons} lessons in this course.
+                      You&apos;ve finished all {learn.progress.totalLessons}{' '}
+                      lessons
+                      {firstQuiz ? ' and passed the quiz' : ''} in this course.
                       {learn.enrollment.certificateNumber && (
                         <>
-                          {' '}Your certificate{' '}
+                          {' '}
+                          Your certificate{' '}
                           <strong>{learn.enrollment.certificateNumber}</strong>{' '}
                           has been issued.
                         </>
@@ -272,6 +353,15 @@ export function LearningPage() {
           </div>
         </div>
       </div>
+
+      {/* Quiz modal */}
+      {activeQuiz && (
+        <QuizPlayer
+          quiz={activeQuiz}
+          courseId={learn.course.id}
+          onClose={() => setActiveQuizId(null)}
+        />
+      )}
     </div>
   );
 }

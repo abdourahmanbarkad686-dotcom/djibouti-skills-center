@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LearningLesson } from '../../../types';
-import { getYouTubeId } from '../../../utils/fileUtils';
+import { getYouTubeId, resolveMediaUrl } from '../../../utils/fileUtils';
 
 interface LessonContentProps {
   lesson: LearningLesson;
@@ -43,6 +43,8 @@ function VideoView({ lesson }: { lesson: LearningLesson }) {
     );
   }
 
+  const resolvedUrl = resolveMediaUrl(lesson.contentUrl);
+
   if (hasError) {
     return (
       <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
@@ -58,7 +60,7 @@ function VideoView({ lesson }: { lesson: LearningLesson }) {
             {t('common.tryAgain')}
           </button>
           <a
-            href={lesson.contentUrl}
+            href={resolvedUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100"
@@ -78,7 +80,7 @@ function VideoView({ lesson }: { lesson: LearningLesson }) {
         controlsList="nodownload"
         preload="metadata"
         className="w-full aspect-video"
-        src={lesson.contentUrl}
+        src={resolvedUrl}
         onError={() => setHasError(true)}
       >
         Your browser does not support the video tag.
@@ -108,6 +110,8 @@ function PdfView({ lesson }: { lesson: LearningLesson }) {
     return <EmptyContent message={t('learning.noPdf') as string} />;
   }
 
+  const resolvedUrl = resolveMediaUrl(lesson.contentUrl);
+
   return (
     <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
       <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -119,7 +123,7 @@ function PdfView({ lesson }: { lesson: LearningLesson }) {
           </div>
         </div>
         <a
-          href={lesson.contentUrl}
+          href={resolvedUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
@@ -129,7 +133,7 @@ function PdfView({ lesson }: { lesson: LearningLesson }) {
       </div>
       <iframe
         title={lesson.title}
-        src={lesson.contentUrl}
+        src={resolvedUrl}
         className="w-full bg-gray-100"
         style={{ height: '70vh', border: 0 }}
       />

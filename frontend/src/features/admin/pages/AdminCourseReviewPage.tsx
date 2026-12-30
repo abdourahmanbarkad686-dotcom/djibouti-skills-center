@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { adminApi } from '../../../services/apiClient';
+import { resolveMediaUrl } from '../../../utils/fileUtils';
 import type { ApiError } from '../../../types';
 import axios from 'axios';
 
@@ -198,8 +199,13 @@ export function AdminCourseReviewPage() {
                     )}
                     {l.type !== 'TEXT' && l.contentUrl && (
                       <p className="mt-2 ms-6 text-xs text-gray-500 break-all">
-                        <a href={l.contentUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                          {l.contentUrl}
+                        <a
+                          href={resolveMediaUrl(l.contentUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:underline"
+                        >
+                          {resolveMediaUrl(l.contentUrl)}
                         </a>
                       </p>
                     )}

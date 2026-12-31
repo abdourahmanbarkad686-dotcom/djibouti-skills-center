@@ -30,12 +30,13 @@ export function StudentDashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Hero */}
+            {/* Hero */}
       <div className="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white p-8 shadow-lg">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <p className="text-sm opacity-80">Welcome back</p>
-            <h1 className="text-3xl md:text-4xl font-bold mt-1">{firstName} 👋</h1>
+            <h1 className="text-3xl md:text-4xl font-bold">
+              Welcome back, {firstName} 👋
+            </h1>
             <p className="mt-2 text-sm opacity-90">
               {enrolledCount === 0
                 ? 'Ready to start your learning journey?'

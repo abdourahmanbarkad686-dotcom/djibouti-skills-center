@@ -342,14 +342,17 @@ export async function submitAttempt(
     certificate = await maybeIssueCertificate(userId, quiz.courseId);
   }
 
-  return {
+    return {
     attempt: {
       id: attempt.id,
       score: Number(attempt.score),
       passed: attempt.passed,
       submittedAt: attempt.submittedAt,
     },
-    correctAnswers,
+    // Only reveal correct answers when the student PASSED.
+    // On fail, do NOT leak answers — the student must go back to the
+    // lessons and retake the quiz (the answers are in the course material).
+    correctAnswers: passed ? correctAnswers : undefined,
     certificate,
   };
 }

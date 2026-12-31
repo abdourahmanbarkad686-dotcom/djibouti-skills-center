@@ -5,11 +5,12 @@ import { getYouTubeId, resolveMediaUrl } from '../../../utils/fileUtils';
 
 interface LessonContentProps {
   lesson: LearningLesson;
+  onVideoEnded?: () => void;
 }
 
-export function LessonContent({ lesson }: LessonContentProps) {
+export function LessonContent({ lesson, onVideoEnded }: LessonContentProps) {
   if (lesson.type === 'VIDEO') {
-    return <VideoView lesson={lesson} />;
+    return <VideoView lesson={lesson} onEnded={onVideoEnded} />;
   }
   if (lesson.type === 'TEXT') {
     return <TextView lesson={lesson} />;
@@ -17,7 +18,13 @@ export function LessonContent({ lesson }: LessonContentProps) {
   return <PdfView lesson={lesson} />;
 }
 
-function VideoView({ lesson }: { lesson: LearningLesson }) {
+function VideoView({
+  lesson,
+  onEnded,
+}: {
+  lesson: LearningLesson;
+  onEnded?: () => void;
+}) {
   const { t } = useTranslation();
   const [hasError, setHasError] = useState(false);
 
@@ -81,6 +88,7 @@ function VideoView({ lesson }: { lesson: LearningLesson }) {
         preload="metadata"
         className="w-full aspect-video"
         src={resolvedUrl}
+        onEnded={onEnded}
         onError={() => setHasError(true)}
       >
         Your browser does not support the video tag.
@@ -96,7 +104,7 @@ function TextView({ lesson }: { lesson: LearningLesson }) {
 
   return (
     <article className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8">
-      <div className="prose prose-sm md:prose-base max-w-none text-gray-800 leading-relaxed">
+      <div className="text-sm md:text-base text-gray-800 leading-relaxed">
         <div style={{ whiteSpace: 'pre-wrap' }}>{lesson.contentText}</div>
       </div>
     </article>

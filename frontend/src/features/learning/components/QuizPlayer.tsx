@@ -351,60 +351,85 @@ export function QuizPlayer({ quiz, courseId, onClose }: QuizPlayerProps) {
             )}
           </div>
 
-          {/* Correct answers review */}
-          <div className="mt-6">
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">
-              Review your answers
-            </h3>
-            <div className="space-y-3">
-              {quizDetail.quiz.questions.map((q, i) => {
-                const correctOptId = result.correctAnswers[q.id];
-                const studentOptId = answers[q.id];
-                const isCorrect = correctOptId === studentOptId;
-                return (
-                  <div
-                    key={q.id}
-                    className="rounded-lg border border-gray-200 p-3"
-                  >
-                    <div className="flex items-start gap-2">
-                      <span
-                        className={`text-sm font-bold ${
-                          isCorrect ? 'text-green-600' : 'text-red-600'
-                        }`}
-                      >
-                        {isCorrect ? '✓' : '✗'}
-                      </span>
-                      <p className="text-sm font-medium text-gray-900">
-                        Q{i + 1}. {q.text}
-                      </p>
+                   {/* Review — ONLY on pass. On fail, student must re-learn. */}
+          {passed && result.correctAnswers ? (
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">
+                Review your answers
+              </h3>
+              <div className="space-y-3">
+                {quizDetail.quiz.questions.map((q, i) => {
+                  const correctOptId = result.correctAnswers![q.id];
+                  const studentOptId = answers[q.id];
+                  const isCorrect = correctOptId === studentOptId;
+                  return (
+                    <div
+                      key={q.id}
+                      className="rounded-lg border border-gray-200 p-3"
+                    >
+                      <div className="flex items-start gap-2">
+                        <span
+                          className={`text-sm font-bold ${
+                            isCorrect ? 'text-green-600' : 'text-red-600'
+                          }`}
+                        >
+                          {isCorrect ? '✓' : '✗'}
+                        </span>
+                        <p className="text-sm font-medium text-gray-900">
+                          Q{i + 1}. {q.text}
+                        </p>
+                      </div>
+                      <div className="mt-2 ml-6 space-y-1">
+                        {q.options.map((opt) => {
+                          const isCorrectOpt = opt.id === correctOptId;
+                          const isStudentOpt = opt.id === studentOptId;
+                          return (
+                            <div
+                              key={opt.id}
+                              className={`rounded px-2 py-1 text-xs ${
+                                isCorrectOpt
+                                  ? 'bg-green-100 text-green-900 font-medium'
+                                  : isStudentOpt && !isCorrect
+                                    ? 'bg-red-100 text-red-900'
+                                    : 'text-gray-600'
+                              }`}
+                            >
+                              {opt.text}
+                              {isCorrectOpt && ' — correct'}
+                              {isStudentOpt && !isCorrect && ' — your answer'}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="mt-2 ml-6 space-y-1">
-                      {q.options.map((opt) => {
-                        const isCorrectOpt = opt.id === correctOptId;
-                        const isStudentOpt = opt.id === studentOptId;
-                        return (
-                          <div
-                            key={opt.id}
-                            className={`rounded px-2 py-1 text-xs ${
-                              isCorrectOpt
-                                ? 'bg-green-100 text-green-900 font-medium'
-                                : isStudentOpt && !isCorrect
-                                  ? 'bg-red-100 text-red-900'
-                                  : 'text-gray-600'
-                            }`}
-                          >
-                            {opt.text}
-                            {isCorrectOpt && ' — correct'}
-                            {isStudentOpt && !isCorrect && ' — your answer'}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ) : !passed ? (
+            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+              <div className="flex items-start gap-3">
+                <span className="text-2xl">📚</span>
+                <div className="flex-1">
+                  <h3 className="text-base font-semibold text-amber-900">
+                    Review the lessons before trying again
+                  </h3>
+                  <p className="mt-1 text-sm text-amber-800">
+                    Correct answers are <strong>not revealed</strong> after a
+                    failed attempt. The answers are in the course material —
+                    go back to the lessons, study them carefully, then retake
+                    the quiz.
+                  </p>
+                  {canRetake && (
+                    <p className="mt-2 text-xs text-amber-700">
+                      You have {remainingAfter} attempt
+                      {remainingAfter !== 1 ? 's' : ''} remaining.
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           <div className="mt-6 flex gap-2 justify-end">
             {canRetake && (

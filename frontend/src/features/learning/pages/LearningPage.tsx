@@ -1,12 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { courseApi, learningApi } from '../../../services/apiClient';
 import { LearningSidebar } from '../components/LearningSidebar';
 import { LessonContent } from '../components/LessonContent';
 import { QuizPlayer } from '../components/QuizPlayer';
+import { getYouTubeId } from '../../../utils/fileUtils';
 import type { ApiError } from '../../../types';
 import axios from 'axios';
+
+// Auto-completion thresholds
+const TEXT_MIN_SECONDS = 15;
+const PDF_MIN_SECONDS = 30;
+const YOUTUBE_DEFAULT_SECONDS = 60; // fallback when durationSeconds isn't set
 
 export function LearningPage() {
   const { courseSlug, lessonId } = useParams<{
@@ -15,12 +21,13 @@ export function LearningPage() {
   }>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showOutline, setShowOutline] = useState(false);
   const [activeQuizId, setActiveQuizId] = useState<string | null>(null);
+  const [secondsOnPage, setSecondsOnPage] = useState(0);
+  const markingRef = useRef(false);
 
-  // 1. Get course detail (need course ID to fetch learn content)
+  // 1. Get course detail
   const { data: detail } = useQuery({
     queryKey: ['course', courseSlug],
     queryFn: () => courseApi.getBySlug(courseSlug!),
@@ -38,7 +45,7 @@ export function LearningPage() {
     enabled: !!detail?.id,
   });
 
-  // 3. Redirect to suggested lesson when opening /learn/:slug
+  // 3. Redirect to suggested lesson
   useEffect(() => {
     if (learn && !lessonId && learn.progress.suggestedLessonId) {
       navigate(`/learn/${courseSlug}/${learn.progress.suggestedLessonId}`, {
@@ -47,7 +54,7 @@ export function LearningPage() {
     }
   }, [learn, lessonId, courseSlug, navigate]);
 
-  // 4. Flatten lessons + find current/prev/next
+  // 4. Flatten lessons
   const allLessons = useMemo(() => {
     if (!learn) return [];
     return learn.modules.flatMap((m) => m.lessons);
@@ -67,30 +74,63 @@ export function LearningPage() {
       ? allLessons[currentIndex + 1]
       : null;
 
-  // 5. Mark complete / incomplete
-  async function handleToggleComplete() {
+  // 5. Reset timer when lesson changes
+  useEffect(() => {
+    setSecondsOnPage(0);
+    markingRef.current = false;
+  }, [lessonId]);
+
+  // 6. Tick timer once per second
+  useEffect(() => {
+    if (!currentLesson || currentLesson.isCompleted) return;
+    const timer = window.setInterval(() => {
+      setSecondsOnPage((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [currentLesson]);
+
+  // 7. Auto-complete helper (shared by timer + video-ended)
+  async function autoComplete() {
     if (!currentLesson || !learn) return;
+    if (currentLesson.isCompleted) return;
+    if (markingRef.current) return;
+    markingRef.current = true;
     setError(null);
-    setBusy(true);
     try {
-      if (currentLesson.isCompleted) {
-        await learningApi.markIncomplete(currentLesson.id);
-      } else {
-        await learningApi.markComplete(currentLesson.id);
-      }
+      await learningApi.markComplete(currentLesson.id);
       await queryClient.invalidateQueries({ queryKey: ['learn', learn.course.id] });
       await queryClient.invalidateQueries({ queryKey: ['my-courses'] });
       await queryClient.invalidateQueries({ queryKey: ['course', courseSlug] });
     } catch (err) {
+      markingRef.current = false;
       if (axios.isAxiosError<ApiError>(err) && err.response?.data?.error) {
         setError(err.response.data.error.message);
       } else {
         setError('Could not update progress. Please try again.');
       }
-    } finally {
-      setBusy(false);
     }
   }
+
+  // 8. Auto-complete on timer for TEXT, PDF, or YouTube (can't reliably fire onEnded)
+  useEffect(() => {
+    if (!currentLesson || currentLesson.isCompleted) return;
+    const isYouTubeVideo =
+      currentLesson.type === 'VIDEO' &&
+      !!currentLesson.contentUrl &&
+      !!getYouTubeId(currentLesson.contentUrl);
+
+    if (currentLesson.type === 'TEXT' && secondsOnPage >= TEXT_MIN_SECONDS) {
+      void autoComplete();
+    } else if (currentLesson.type === 'PDF' && secondsOnPage >= PDF_MIN_SECONDS) {
+      void autoComplete();
+    } else if (isYouTubeVideo) {
+      const threshold = (currentLesson.durationSeconds ?? YOUTUBE_DEFAULT_SECONDS) + 5;
+      if (secondsOnPage >= threshold) {
+        void autoComplete();
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secondsOnPage, currentLesson]);
 
   // ---------- Loading / error states ----------
 
@@ -124,7 +164,6 @@ export function LearningPage() {
     );
   }
 
-  // Still waiting for the redirect to a lesson
   if (!currentLesson) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
@@ -133,7 +172,7 @@ export function LearningPage() {
     );
   }
 
-  // ---------- Quiz-aware completion state ----------
+  // ---------- Quiz-aware state ----------
 
   const allLessonsDone =
     learn.progress.totalLessons > 0 &&
@@ -142,6 +181,32 @@ export function LearningPage() {
   const courseTrulyComplete =
     learn.enrollment.status === 'COMPLETED' || !!learn.enrollment.certificateId;
   const activeQuiz = learn.quizzes?.find((q) => q.id === activeQuizId) ?? null;
+
+  // ---------- Auto-complete helper text ----------
+  const isYouTubeVideo =
+    currentLesson.type === 'VIDEO' &&
+    !!currentLesson.contentUrl &&
+    !!getYouTubeId(currentLesson.contentUrl);
+
+  let helperText: string | null = null;
+  if (!currentLesson.isCompleted) {
+    if (currentLesson.type === 'VIDEO' && !isYouTubeVideo) {
+      helperText = 'This lesson will mark complete automatically when the video ends.';
+    } else if (currentLesson.type === 'VIDEO' && isYouTubeVideo) {
+      const threshold = (currentLesson.durationSeconds ?? YOUTUBE_DEFAULT_SECONDS) + 5;
+      helperText = `Watch the video — it will complete automatically in ${Math.max(0, threshold - secondsOnPage)}s.`;
+    } else if (currentLesson.type === 'TEXT') {
+      const left = Math.max(0, TEXT_MIN_SECONDS - secondsOnPage);
+      helperText = left > 0
+        ? `Read the lesson — it will complete in ${left}s.`
+        : 'Marking complete…';
+    } else if (currentLesson.type === 'PDF') {
+      const left = Math.max(0, PDF_MIN_SECONDS - secondsOnPage);
+      helperText = left > 0
+        ? `View the PDF — it will complete in ${left}s.`
+        : 'Marking complete…';
+    }
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -201,11 +266,25 @@ export function LearningPage() {
               </h2>
             </div>
 
-            <LessonContent lesson={currentLesson} />
+            <LessonContent
+              lesson={currentLesson}
+              onVideoEnded={() => {
+                if (currentLesson.type === 'VIDEO' && !currentLesson.isCompleted) {
+                  void autoComplete();
+                }
+              }}
+            />
 
             {error && (
               <div className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
                 {error}
+              </div>
+            )}
+
+            {/* Auto-completion helper */}
+            {helperText && (
+              <div className="mt-4 rounded-lg bg-blue-50 border border-blue-200 px-4 py-3 text-sm text-blue-800">
+                {helperText}
               </div>
             )}
 
@@ -236,6 +315,10 @@ export function LearningPage() {
                         attempt{firstQuiz.maxAttempts !== 1 ? 's' : ''} used ·{' '}
                         {firstQuiz.questionCount} question
                         {firstQuiz.questionCount !== 1 ? 's' : ''}
+                      </p>
+                      <p className="mt-2 text-xs text-blue-700">
+                        Correct answers are only revealed when you pass — study
+                        the lessons carefully before submitting.
                       </p>
                       <button
                         onClick={() => setActiveQuizId(firstQuiz.id)}
@@ -310,7 +393,7 @@ export function LearningPage() {
               </div>
             )}
 
-            {/* Actions */}
+            {/* Navigation */}
             <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex gap-2">
                 {prevLesson && (
@@ -324,22 +407,6 @@ export function LearningPage() {
               </div>
 
               <div className="flex gap-2">
-                <button
-                  onClick={handleToggleComplete}
-                  disabled={busy}
-                  className={`rounded-lg px-5 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
-                    currentLesson.isCompleted
-                      ? 'bg-gray-500 hover:bg-gray-600'
-                      : 'bg-blue-600 hover:bg-blue-700'
-                  }`}
-                >
-                  {busy
-                    ? 'Updating...'
-                    : currentLesson.isCompleted
-                      ? 'Mark as not complete'
-                      : 'Mark complete'}
-                </button>
-
                 {nextLesson && (
                   <Link
                     to={`/learn/${courseSlug}/${nextLesson.id}`}

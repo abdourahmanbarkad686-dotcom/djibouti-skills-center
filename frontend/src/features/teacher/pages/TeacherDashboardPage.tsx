@@ -70,7 +70,7 @@ export function TeacherDashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Hero */}
+      {/* Hero — single primary "Create" CTA */}
       <div className="rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 text-white p-8 shadow-lg">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -103,37 +103,31 @@ export function TeacherDashboardPage() {
         </div>
       )}
 
-      {/* Quick actions */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Link
-          to="/teacher/courses/new"
-          className="group rounded-2xl border border-gray-200 bg-white p-5 hover:border-blue-300 hover:shadow-md transition-all"
-        >
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 border border-blue-200 text-xl mb-3">
-            ✏️
-          </div>
-          <p className="text-base font-semibold text-gray-900">New course</p>
-          <p className="mt-1 text-sm text-gray-500">Share a new topic with learners</p>
-        </Link>
+      {/* Quick actions — 2 cards only (no duplicate "New course") */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Link
           to="/teacher/analytics"
-          className="group rounded-2xl border border-gray-200 bg-white p-5 hover:border-blue-300 hover:shadow-md transition-all"
+          className="rounded-2xl border border-gray-200 bg-white p-5 hover:border-blue-300 hover:shadow-md transition-all"
         >
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-purple-50 border border-purple-200 text-xl mb-3">
             📊
           </div>
           <p className="text-base font-semibold text-gray-900">Analytics</p>
-          <p className="mt-1 text-sm text-gray-500">See how your courses perform</p>
+          <p className="mt-1 text-sm text-gray-500">
+            See how your courses perform
+          </p>
         </Link>
         <Link
           to="/courses"
-          className="group rounded-2xl border border-gray-200 bg-white p-5 hover:border-blue-300 hover:shadow-md transition-all"
+          className="rounded-2xl border border-gray-200 bg-white p-5 hover:border-blue-300 hover:shadow-md transition-all"
         >
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 border border-emerald-200 text-xl mb-3">
             🌐
           </div>
           <p className="text-base font-semibold text-gray-900">Browse catalog</p>
-          <p className="mt-1 text-sm text-gray-500">See what other teachers are building</p>
+          <p className="mt-1 text-sm text-gray-500">
+            See what other teachers are building
+          </p>
         </Link>
       </div>
 
@@ -143,7 +137,8 @@ export function TeacherDashboardPage() {
           <div className="text-5xl mb-3">🎓</div>
           <h2 className="text-xl font-bold text-gray-900">No courses yet</h2>
           <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
-            Create your first course and start sharing your knowledge with students in Djibouti.
+            Create your first course and start sharing your knowledge with
+            students in Djibouti.
           </p>
           <Link
             to="/teacher/courses/new"
@@ -155,7 +150,8 @@ export function TeacherDashboardPage() {
       ) : (
         <div className="space-y-3">
           {courses!.map((course) => {
-            const isEditable = course.status === 'DRAFT' || course.status === 'REJECTED';
+            const isEditable =
+              course.status === 'DRAFT' || course.status === 'REJECTED';
             const canSubmit = isEditable;
             const canDelete = course.status === 'DRAFT';
             const busy = busyId === course.id;
@@ -178,7 +174,9 @@ export function TeacherDashboardPage() {
                   <h3 className="mt-2 text-base font-semibold text-gray-900 truncate">
                     {course.title}
                   </h3>
-                  <p className="mt-1 text-sm text-gray-600 line-clamp-2">{course.description}</p>
+                  <p className="mt-1 text-sm text-gray-600 line-clamp-2">
+                    {course.description}
+                  </p>
 
                   <div className="mt-2 flex items-center gap-4 text-xs text-gray-500">
                     <span>{course.moduleCount} modules</span>
@@ -263,10 +261,12 @@ function StatCard({
 
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-5 hover:shadow-md transition-shadow">
-      <div className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border ${cls} text-xl mb-3`}>
+      <div
+        className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border ${cls} text-xl mb-3`}
+      >
         {icon}
       </div>
-      <p className="text-2xl font-bold text-gray-900">{value}</p>
+      <p className="text-2xl font-bold text-gray-900 tabular-nums">{value}</p>
       <p className="mt-0.5 text-sm font-medium text-gray-600">{label}</p>
     </div>
   );

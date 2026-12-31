@@ -29,14 +29,19 @@ export function MainLayout() {
       <header className="bg-white border-b border-gray-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-4">
-            <Link to={isTeacher ? '/teacher' : '/dashboard'} className="text-xl font-bold text-gray-900 shrink-0">
-  Djibouti <span className="text-blue-600">Skills</span> Center
-</Link>
-           <div className="hidden md:block flex-1 max-w-xs">
+            <Link
+              to={isTeacher ? '/teacher' : '/dashboard'}
+              className="text-xl font-bold text-gray-900 shrink-0"
+            >
+              Djibouti <span className="text-blue-600">Skills</span> Center
+            </Link>
+
+            <div className="hidden md:block flex-1 max-w-xs">
               <GlobalSearch />
             </div>
+
             <nav className="hidden md:flex items-center gap-1">
-                            {isStudent && (
+              {isStudent && (
                 <>
                   <NavLink to="/dashboard" className={navLinkClass} end>
                     {t('common.dashboard')}
@@ -61,20 +66,7 @@ export function MainLayout() {
                   </NavLink>
                 </>
               )}
-                            {isTeacher && (
-                <>
-                  <NavLink to="/teacher" className={navLinkClass} end>
-                    {t('common.myCourses')}
-                  </NavLink>
-                  <NavLink to="/teacher/courses/new" className={navLinkClass}>
-                    {t('common.create')}
-                  </NavLink>
-                  <NavLink to="/jobs" className={navLinkClass}>
-                    {t('careers.jobs')}
-                  </NavLink>
-                </>
-              )}
-                            {isTeacher && (
+              {isTeacher && (
                 <>
                   <NavLink to="/teacher" className={navLinkClass} end>
                     {t('common.myCourses')}
@@ -94,10 +86,9 @@ export function MainLayout() {
                 {t('nav.browse')}
               </NavLink>
             </nav>
-           <div className="flex items-center gap-3 shrink-0">
-              <NotificationBell />
-              </div>
+
             <div className="flex items-center gap-3 shrink-0">
+              <NotificationBell />
               <LanguageSwitcher />
               {user && (
                 <div className="text-end hidden sm:block">
